@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahati web draft</title>
+<meta name="description" content="My Batam Notes: a price list I made for myself and wanted to share. Spa, laundry and seafood. Draft with sample data.">
+<meta name="claude:search" content="A clickable draft of My Batam Notes, one person's shared price notes for Batam on a mobile-first website, with tabs for spa, laundry and restaurants, a two-column grid of shop cards with Google ratings and map links, store price-list pages, a WhatsApp enquiry form and a QR price sheet. Visitors switch between English, Japanese, Korean, Chinese and Indonesian and see when each price was last checked. White, ink, grey and one deep green, small precise type, ruled price rows and calm daylight photographs, with labelled example photos on each shop and a small free translator box with a copy button in the header; sober and orderly like a printed tariff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--paper:#fbfaf7;--card:#ffffff;--ink:#14201c;--grey:#55615c;--accent:#0b6650;--accent-d:#084c3c;--amber:#7f4c00;--tint:#f3f1ea;--qr:#14201c;
+--line:color-mix(in srgb,var(--ink) 13%,var(--paper));--edge:color-mix(in srgb,var(--ink) 48%,var(--paper));
+--gut:16px;--hh:56px;--th:108px;--pcol:94px;
+--font:"IBM Plex Sans","IBM Plex Sans KR","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;--lh:1.5}
+:root:lang(ko){--font:"IBM Plex Sans KR","IBM Plex Sans",system-ui,"Apple SD Gothic Neo",sans-serif;--lh:1.6}
+:root:lang(zh){--font:"Noto Sans SC","IBM Plex Sans",system-ui,"PingFang SC",sans-serif;--lh:1.6}
+:root:lang(ja){--font:"Noto Sans JP","IBM Plex Sans",system-ui,"Hiragino Sans",sans-serif;--lh:1.65}
+@media(min-width:414px){:root{--gut:20px}}
+@media(min-width:768px){:root{--gut:32px;--hh:64px;--pcol:132px}}
+@media(min-width:1200px){:root{--gut:40px}}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hh) + 80px)}
+html,body{overflow-x:clip}
+@media(max-width:767.98px){html:has(dialog[open]){overflow:hidden}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/var(--lh) var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,table,figure{margin:0;padding:0}
+h1,h2,h3{overflow-wrap:break-word;text-wrap:balance}
+:root:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
+:root:lang(ja) body{line-break:strict}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--tint)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sprite{display:none}
+.i{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.i.s{fill:currentColor;stroke:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1120px,100% - 2*var(--gut));margin-inline:auto}
+.meta{color:var(--grey);font-size:14px}
+.note{color:var(--grey);font-size:13px;max-width:76ch}
+.meta,.pr,.ft,td,.count{font-variant-numeric:tabular-nums}
+
+/* Top strip and header */
+.draft{background:var(--tint);color:var(--grey);font-size:12px;line-height:18px;padding-block:5px}
+header{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:calc(var(--hh) - 1px)}
+.logo{display:flex;align-items:center;min-height:44px;min-width:44px;margin-inline-end:auto;font-weight:700;font-size:18px;letter-spacing:-.03em;text-decoration:none}
+.langs{display:flex}
+.langs button{display:grid;place-items:center;min-width:44px;height:44px;padding:0 1px;border:0;background:none;color:var(--grey);font-weight:500;font-size:12px;line-height:18px;white-space:nowrap}
+.langs span{display:grid;place-items:center;min-width:34px;height:30px;padding:0 2px;border:1.5px solid transparent;border-radius:15px}
+.langs [aria-pressed=true]{color:var(--ink);font-weight:600}
+.langs [aria-pressed=true] span{border-color:var(--ink)}
+.trb{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-inline:2px -10px;border:0;background:none;color:var(--ink);border-radius:50%}
+@media(min-width:380px){.langs button{font-size:13px}.langs span{padding:0 5px}}
+@media(min-width:768px){.logo{font-size:22px}.langs button{font-size:14px;min-width:52px}.langs span{padding:0 11px;height:34px;border-radius:17px}.trb{margin-inline-start:12px}}
+/* Under 360px the languages get their own line, and only that line stays on screen while scrolling. */
+@media(max-width:359.98px){:root{--th:100px;--pcol:84px;--hh:49px}
+ header{top:-48px}header .wrap{height:auto;flex-wrap:wrap}.logo{height:48px}.langs{order:3;width:100%;justify-content:space-between;height:48px;align-items:center}}
+
+/* Opening */
+.hero{padding-block:28px 22px}
+h1{font-weight:700;font-size:38px;line-height:1.08;letter-spacing:-.035em}
+:root:is(:lang(ko),:lang(zh),:lang(ja)) h1{letter-spacing:-.02em;line-height:1.2;font-size:34px}
+.hero p{margin-top:8px;color:var(--grey);font-size:15px;max-width:52ch;text-wrap:balance}
+@media(min-width:768px){.hero{padding-block:56px 40px}h1,:root:is(:lang(ko),:lang(zh),:lang(ja)) h1{font-size:60px}.hero p{font-size:19px;margin-top:12px}}
+
+/* Category tabs: icon and count above, name below; one line from 768px */
+.tabbar{position:sticky;top:var(--hh);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(max-content,auto));column-gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tabs button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 5px;min-height:60px;min-width:58px;padding:8px 0 6px;border:0;border-bottom:3px solid transparent;background:none;text-align:start;color:var(--grey)}
+.tabs b{grid-column:1/-1;grid-row:2;font-weight:600;font-size:13px;line-height:18px;white-space:nowrap}
+.tabs .n{font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs [aria-selected=true] b{font-weight:700}
+.tabs button:focus-visible{outline-offset:-2px}
+@media(min-width:768px){.tabs{grid-template-columns:repeat(4,max-content);column-gap:36px}.tabs button{display:flex;gap:8px;min-height:56px;padding:4px 0 1px}.tabs b{font-size:16px;order:1}.tabs .n{order:2;font-size:14px}}
+
+/* Filter chips */
+.chips{position:relative;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:12px calc(-1*var(--gut)) 0;padding:4px var(--gut)}
+.chips button{flex:none;min-height:44px;min-width:56px;padding:0 17px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,var(--paper));border-radius:22px;background:var(--card);font-weight:500;font-size:15px;line-height:22px;white-space:nowrap}
+.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 8px;font-size:14px;line-height:20px;color:var(--grey)}
+.lead b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.lead span{display:flex;align-items:center;gap:5px}
+.star{color:var(--accent)}.star.i{width:15px;height:15px}
+
+/* Shop list: ruled rows like a printed tariff. The same row is used in 1, 2 and 3 columns. */
+.cards{display:grid;border-top:2px solid var(--ink)}
+.card{position:relative;display:grid;grid-template:"th bd" auto "cb cb" 1fr/var(--th) minmax(0,1fr);column-gap:14px;padding-block:16px 4px;border-bottom:1px solid var(--line)}
+.th{grid-area:th;position:relative;height:var(--th);border-radius:12px;overflow:hidden}
+.th span{position:absolute;inset:auto auto 5px 5px;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 76%,transparent);color:#fff;font-weight:500;font-size:11px;line-height:16px;white-space:nowrap}
+.bd{grid-area:bd}
+.nm{display:flex;gap:4px;align-items:flex-start}
+.nm .i{margin:3px -4px 0 auto;color:var(--grey);width:18px;height:18px}
+.card h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600;font-size:17px;line-height:23px;letter-spacing:-.01em}
+.card h2 a{text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0}
+.card h2 a:focus-visible{outline:0}.card h2 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:-1px;border-radius:12px}
+.nw{white-space:nowrap}
+.mt{margin-top:2px;color:var(--grey);font-size:14px;line-height:20px}
+.pr{margin-top:5px;font-size:14px;line-height:22px}
+.pr b{font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap}
+.tg{margin-top:4px;text-wrap:pretty;font-size:15px;line-height:21px}
+.ft{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:5px;color:var(--grey);font-size:14px;line-height:21px}
+.ft>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ft b{font-weight:600;color:var(--ink)}
+.cb{grid-area:cb;align-self:end;display:flex;align-items:center;gap:4px;margin-top:2px}
+.tb{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.cb time{color:var(--grey);font-size:13px;font-variant-numeric:tabular-nums}
+.ib{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink)}
+.cb .ib:last-child{margin-inline-end:-11px}
+.ib.wa{color:var(--accent)}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--grey);max-width:44ch}
+.note.last{margin-top:20px}
+.shops{padding-bottom:44px}
+@media(max-width:359.98px){.card{column-gap:12px}.card h2{-webkit-line-clamp:3;font-size:16px;line-height:22px}}
+@media(min-width:768px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}.card{padding-block:20px 10px}.chips{margin-top:16px}.shops{padding-bottom:72px}}
+@media(min-width:1200px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}}
+
+/* Trust badge */
+.st{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:2px 9px 2px 7px;border:1px solid transparent;border-radius:13px;font-weight:600;font-size:12px;line-height:18px;white-space:nowrap;flex:none}
+.st .i{width:14px;height:14px;stroke-width:2}
+.st.onsite{background:color-mix(in srgb,var(--accent) 11%,var(--card));color:var(--accent-d)}
+.st.shop{background:var(--tint);border-color:var(--line);color:var(--ink)}
+.st.needs{border-color:color-mix(in srgb,var(--amber) 34%,var(--paper));color:var(--amber)}
+
+/* Sections */
+section h2,.list h2{font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.fresh{background:var(--tint);padding-block:40px}
+.how{margin-top:18px;border-top:2px solid var(--ink)}
+.how>div{padding-block:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,var(--tint))}
+.how .st{font-size:14px;line-height:20px;padding:4px 13px 4px 10px;border-radius:15px}.how .st .i{width:17px;height:17px}
+.how .st.shop{background:var(--card)}
+.how p{margin-top:8px;max-width:60ch}
+.rule{margin-top:16px;color:var(--grey);font-size:15px;max-width:70ch}
+.owner{background:var(--ink);color:var(--paper);padding-block:40px}
+.owner .wrap{display:grid;gap:20px}
+.owner p{margin-top:8px;max-width:58ch;color:color-mix(in srgb,var(--paper) 82%,var(--ink))}
+.owner .btn{background:var(--paper);color:var(--ink)}
+.owner :focus-visible{outline-color:var(--paper)}
+@media(min-width:768px){section h2,.list h2{font-size:26px}.fresh,.owner{padding-block:64px}.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.how>div{border:0}.owner .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 18px;border:1.5px solid transparent;border-radius:12px;font-weight:600;font-size:15px;line-height:20px;text-align:center;text-decoration:none}
+.btn.line{background:var(--card);border-color:color-mix(in srgb,var(--ink) 26%,var(--paper))}
+.btn.wa,.btn.go{background:var(--accent);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--tint);color:var(--grey);border-color:var(--line);cursor:not-allowed;transform:none}
+.txt{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;padding:0;border:0;background:none;font-weight:500;font-size:15px;line-height:20px;text-align:start}
+@media(hover:hover){.card:hover h2 a,.txt:hover,.logo:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+ .ib:hover,.trb:hover,.x:hover{background:var(--tint)}.btn.line:hover:enabled,a.btn.line:hover{border-color:var(--ink)}.btn.wa:hover:enabled,.btn.go:hover{background:var(--accent-d)}.chips [aria-pressed=false]:hover{border-color:var(--ink)}.tabs button:hover,.langs button:hover{color:var(--ink)}}
+
+/* Shop page */
+.crumb{display:flex;justify-content:space-between;gap:16px;padding-top:6px}
+.crumb [data-back]{margin-inline-start:-5px;gap:2px;font-weight:600}
+.crumb [data-home]{color:var(--grey);justify-content:flex-end}
+.band h1{margin-top:8px;font-size:30px;line-height:1.14}
+:root:is(:lang(ko),:lang(zh),:lang(ja)) .band h1{font-size:29px}
+.facts{margin-top:10px;display:grid;gap:4px}
+.facts .ty{color:var(--grey);font-size:15px}
+.facts .ra{display:flex;flex-wrap:wrap;gap:0 16px;font-size:15px;font-variant-numeric:tabular-nums}
+.facts .ra span{display:inline-flex;align-items:center;gap:5px}
+.facts .ra b{font-weight:700}
+.detail{padding-block:18px 40px}
+.shot img{aspect-ratio:16/9;height:auto;border-radius:14px}
+.shot figcaption{margin-top:8px;color:var(--grey);font-size:13px;line-height:20px}
+.shot a{padding-block:15px;text-underline-offset:3px;white-space:nowrap}
+figure.gone{display:none}
+.state{padding-block:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.state p{flex-basis:100%;font-size:15px;line-height:1.5;color:var(--grey);max-width:60ch}
+.info th,.info td{border-top:1px solid var(--line);padding-block:11px;vertical-align:top;line-height:22px}
+.info tr:last-child :is(th,td){border-bottom:1px solid var(--line)}
+.info th{width:112px;padding-inline-end:8px;text-align:start;font-weight:500;font-size:15px;color:var(--grey)}
+.info th span{display:flex;gap:8px;align-items:flex-start}.info th .i{width:18px;height:18px;margin-top:2px}
+.info td{font-size:15px;overflow-wrap:anywhere}.info td>span{display:block}
+.info td a{display:inline-block;margin-block:-11px;padding-block:11px;text-underline-offset:4px;text-decoration-color:var(--edge)}
+.list{margin-top:36px}
+.list .meta{margin-top:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pt{margin-top:12px;border-top:2px solid var(--ink)}
+.pt th{padding-block:10px 8px;vertical-align:bottom;text-align:start;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+:root:is(:lang(ko),:lang(zh),:lang(ja)) .pt th{letter-spacing:.02em;font-size:13px}
+.pt th small{display:block;font:inherit;font-weight:500;letter-spacing:.02em;text-transform:none}
+.pt td{border-top:1px solid var(--line);padding:11px 0;vertical-align:baseline;font-size:16px;line-height:22px;overflow-wrap:break-word}
+.pt tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.pt td small{display:block;font-size:14px;line-height:20px;color:var(--grey)}
+.pt .p{width:var(--pcol);padding-inline-start:8px;text-align:end}
+.pt td.p{font-weight:600;font-size:15px;white-space:nowrap}
+.pt .none td{color:var(--grey);font-size:15px}
+.notes{list-style:none;margin-top:12px;border-top:2px solid var(--ink)}
+.notes li{padding-block:12px;border-bottom:1px solid var(--line);font-size:15px;max-width:72ch}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}
+.acts .btn{padding-inline:10px}
+.acts .txt{grid-column:1/-1;justify-self:start;color:var(--grey)}
+.acts .btn:nth-last-of-type(2):nth-child(odd){grid-column:1/-1}
+aside{display:none}
+.bar{display:none;position:fixed;inset:auto 0 0;z-index:40;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.bar .btn{width:100%;min-height:54px;font-size:17px;line-height:22px;border-radius:14px}.bar .btn .i{width:22px;height:22px}
+@media(max-width:359.98px){.pt td.p{font-size:14px}.pt td{font-size:15px}.info th{width:98px}}
+@media(max-width:1199.98px){.bar.on{display:block}body:has(.bar.on){padding-bottom:calc(75px + env(safe-area-inset-bottom))}}
+@media(min-width:768px){.band h1,:root:is(:lang(ko),:lang(zh),:lang(ja)) .band h1{font-size:46px;margin-top:14px}.facts,.facts .ty,.facts .ra{font-size:17px}.shot img{aspect-ratio:21/9}.pt td.p{font-size:16px}.info th{width:170px}.detail{padding-block:28px 64px}.list{margin-top:48px}.acts{display:flex;flex-wrap:wrap;align-items:center}.acts .btn{padding-inline:22px}.acts .txt{margin-inline-start:8px}}
+@media(min-width:1200px){
+ .detail .wrap{display:grid;grid-template-columns:minmax(0,1fr) 336px;align-items:start;gap:32px 56px}
+ aside{display:grid;gap:10px;position:sticky;top:calc(var(--hh) + 24px);padding:8px 24px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+ aside .count{font-size:13px;line-height:19px;color:var(--grey)}aside .txt{color:var(--grey)}
+ .body>.state,.body>.acts{display:none}.body>.shot+.state+.info{margin-top:28px}}
+
+/* Footer */
+footer{padding-block:28px 36px;font-size:14px;color:var(--grey);border-top:1px solid var(--line)}
+.owner+footer,[data-view=home] footer{border-top:0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+summary::before{content:"";width:7px;height:7px;margin-inline:2px 11px;border:solid currentColor;border-width:0 1.75px 1.75px 0;transform:rotate(-45deg)}
+details[open] summary::before{transform:rotate(45deg)}
+details ul{padding-inline-start:20px;max-width:80ch}
+details li{margin-block:8px;overflow-wrap:anywhere}
+code{font:inherit;color:var(--ink)}
+
+/* Dialogs: bottom sheet on phones, centred card from 768px */
+dialog{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain;--dp:var(--gut)}
+#dlgIn{padding:0 var(--dp) calc(20px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+dialog[open]{animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(24px)}}
+.dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(-1*var(--dp)) 16px;padding:10px var(--dp);background:var(--card);border-bottom:1px solid var(--line)}
+.dh h2{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.015em}
+.x{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-inline-end:-11px;border:0;border-radius:50%;background:none}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.fields label,.tr-l label{font-weight:500;font-size:14px;line-height:20px}
+.fields .full{grid-column:1/-1}
+.fields :is(input,select),.tr :is(select,textarea){display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);font-weight:400;font-size:16px;line-height:24px}
+mark{background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--accent-d);padding:1px 5px;border-radius:5px}
+.lbl{margin-top:20px;font-weight:600;font-size:14px;line-height:20px}
+.msg{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:15px;overflow-wrap:anywhere}
+.count{margin-top:12px;font-size:14px;color:var(--grey)}aside .count{margin:0}.count:empty{display:none}
+.stack{display:grid;gap:10px;margin-top:16px}
+.dh+.stack{margin-top:0}
+.tr{display:grid;gap:12px}
+.tr-l{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.tr .sw{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tr textarea{height:auto;min-height:96px;margin-top:0;padding-block:11px;resize:vertical}
+.tr-out{padding:12px 14px;border-radius:12px;background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere}
+.tr-out:empty{display:none}
+.tr-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tr-n{font-size:13px;color:var(--grey)}
+.tr-n a,.tr-out a{display:flex;width:fit-content;align-items:center;min-height:44px;color:var(--accent);font-weight:500;text-underline-offset:3px}
+.warn{padding:10px 14px;border-radius:10px;background:var(--tint);font-weight:500;font-size:14px;line-height:21px}
+.sheet{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:12px;--pcol:84px}
+.sheet .tp{display:flex;justify-content:space-between;gap:16px}
+.sheet .nm{display:block;margin-bottom:6px;font-weight:700;font-size:18px;line-height:24px}
+.sheet p{font-size:13px;line-height:20px;color:var(--grey)}
+.qr{position:relative;flex:none;width:96px;height:96px}
+.qr svg{display:block;width:96px;height:96px;opacity:.28}
+.qr b{position:absolute;inset:34px 0 auto;background:var(--card);text-align:center;font-weight:600;font-size:14px;line-height:28px}
+.sheet .pt td{padding-block:9px;font-size:14px;line-height:20px}
+.sheet .pt td.p{font-size:14px}
+.sheet .pt td small{font-size:12px;line-height:18px}
+.sheet .fo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:14px;font-size:12px;line-height:18px;color:var(--grey)}
+@media(min-width:768px){dialog{--dp:28px;max-width:540px;max-height:88dvh;margin:auto;border-radius:20px}#dlgIn{padding-bottom:28px}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="sprite" style="display:none" aria-hidden="true">
+<symbol id="i-spa" viewBox="0 0 24 24"><path d="M12 20c-3-2.5-4.5-5.2-4.5-8.2S9 6 12 3.5c3 2.5 4.5 5.3 4.5 8.3S15 17.5 12 20Z"/><path d="M7.6 13.2C6.2 12 4.3 11.3 2 11.3 2 16.5 6.2 20 12 20s10-3.5 10-8.7c-2.3 0-4.2.7-5.6 1.9"/></symbol>
+<symbol id="i-seafood" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="i-cafe" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol>
+<symbol id="i-laundry" viewBox="0 0 24 24"><path d="M3 6h3M17 6h.01"/><rect width="18" height="20" x="3" y="2" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M12 18a2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></symbol>
+<symbol id="i-clock-alert" viewBox="0 0 24 24"><path d="M12 6v6l4 2M16 21.16a10 10 0 1 1 5-13.516M20 11.5v6M20 21.5h.01"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-translate" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+</svg>
+<div class="draft" role="note"><div class="wrap" id="draft">Draft with sample data, not a live site yet</div></div>
+<header><div class="wrap"><a class="logo" id="logo" href="#en-home">Bahati</a><nav class="langs" id="langs" aria-label="Language"></nav><button class="trb" id="tr-open" type="button" aria-haspopup="dialog" aria-label="Quick translator"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-translate"/></svg></button></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><div id="foot"></div>
+<details><summary>대표님 확인용 메모 (실제 사이트엔 안 보임)</summary>
+<ul>
+  <li>가게 이름·가격은 Bahati 스펙 문서(2026-12-19)에 있는 값만 넣었습니다. 배지 상태(직접 가서 확인 / 가게에서 수정 / 확인 필요)는 보여 드리기 위한 예시입니다.</li>
+  <li>해산물 2곳은 스펙에 가격이 없어서 빈칸으로 두었습니다. 고정 가격 메뉴와 시가(100g·kg 단위, 확인 날짜) 칸을 나눠 둔 구조만 보입니다.</li>
+  <li>WhatsApp 버튼은 자리만 있습니다. 실제로 열리지 않고, 이 브라우저에서 누른 횟수만 셉니다. 실제 서비스에서는 가게별 문의 클릭을 서버에 기록합니다.</li>
+  <li>언어별 검색 페이지 주소(계획): <code>/en/spa/aaram-aston</code>, <code>/zh/spa/aaram-aston</code>, <code>/id/spa/aaram-aston</code>. 이 초안에서는 <code>#zh-store-aaram-aston</code>처럼 흉내만 냅니다.</li>
+  <li>가게 QR은 하나입니다. 열면 영어·일본어·한국어·중국어·인니어를 바꿔 볼 수 있고, 가격 숫자는 한 곳에서만 관리해 다섯 언어가 같이 바뀝니다.</li>
+  <li>마지막 확인일에서 30일이 지나면 배지가 자동으로 '확인 필요'로 바뀝니다.</li>
+  <li>광고·상위 노출 자리는 일부러 넣지 않았습니다(B안은 나중).</li>
+  <li>탭 4개: 스파·세탁·레스토랑(칩: 전체·해산물·현지 음식·한식·기타)·카페&바(칩: 전체·카페·베이커리/디저트·펍/바·루프탑). 카페&바와 일부 칩은 아직 가게가 없어 빈칸 안내가 나옵니다.</li>
+  <li>2026-12-20 바탐 생활 자료로 35곳 반영(스파 1·세탁 10·레스토랑 23·카페&바 1). 직접 가서 확인: Aaram Aston(2026-12-17 메뉴판 사진), 360° Laundry(2026-12-18 영수증·가격표). 나머지 33곳은 확인 필요.</li>
+  <li>카드: 지역·종류·한 줄 특징·가격대·오늘 영업시간·구글 평점(있을 때만)·확인 상태. WhatsApp 버튼은 번호가 있는 11곳만, 나머지는 전화 또는 지도만.</li>
+  <li>레스토랑 가격대는 공개 자료(EatOut·Restaurant Guru 등) 기준이라 가게 화면에 "아직 직접 확인 안 함"을 적었습니다.</li>
+  <li>일부러 뺀 것: 개인 평가·메모, 개인 WhatsApp 문구, 숙소 기준 거리, 'Pelita 인근' 칩(숙소 기준), 360° Laundry 계좌번호. TANYU Palace는 잠정 기타. Garden Bay·Port House는 카페&바의 펍·바 칩에도 같이 보입니다.</li>
+  <li>별점은 두 줄입니다. "Google"은 스펙 문서에 적힌 구글 평점(Aaram Aston은 없음), "내 별점"은 대표님 별점으로 아직 비어 있습니다(데이터 칸 myRating).</li>
+  <li>Google Maps 버튼: 가게별 정확한 지도 링크(데이터 칸 mapLink)를 넣으면 그 링크로 열리고, 비어 있으면 가게 이름으로 구글 지도를 검색합니다. 35곳 모두 넣었습니다.</li>
+ </ul>
+</details></div></footer>
+<div class="bar" id="bar"></div>
+<dialog id="dlg" aria-labelledby="dt"><div id="dlgIn"></div></dialog>
+<script>
+{
+const LANGS=[["en","EN"],["zh","中文"],["id","ID"],["ko","한국어"],["ja","日本語"]];
+const T={
+en:{tag:"Batam local prices",h1:"Batam prices, checked by real people.",sub:"Spa, laundry and seafood price lists in one place. Every price shows when it was last checked.",ph:"Try “massage price” or “laundry pickup”",go:"Search",pop:"Popular",popQ:["massage price","laundry pickup","seafood price"],
+need:"What do you need?",live:"Live now",soon:"Coming soon",areas:"Four areas we cover",fresh:"How we keep prices fresh",
+onsite:"Checked on site",shop:"Updated by shop",needs:"Needs checking",
+dOnsite:"We visited and saw the price list ourselves.",dShop:"The shop updated its own prices.",dNeeds:"Not checked for over 30 days, or no price list yet. Ask the shop before you go.",
+rule:"Every price card counts days since the last check. After 30 days it switches to “Needs checking” by itself.",d0:"Day 0",d30:"Day 30",
+recent:"Shops in this draft",oT:"Run a shop in Batam?",oB:"Get a free digital price list in English, Korean, Chinese and Indonesian, plus a printable QR card for your counter.",oBtn:"Get my free price list",
+last:"Last checked",notYet:"Not checked yet",wa:"Ask on WhatsApp",qr:"Shop QR price sheet",rep:"Report wrong info",notes:"Good to know",home:"Home",
+shops:n=>n+(n===1?" shop":" shops"),tbc:"Price list not collected yet",fixed:"Fixed-price dishes",market:"Market-price seafood",mNote:"Price changes daily. Shown per 100 g or per kg, with the date it was checked.",
+empty:"No prices yet. We add them after checking.",unitH:"Unit",dateH:"Checked",item:"Item",all:"All areas",areaTbc:"Area to confirm",
+catTitle:c=>c+" prices in Batam",res:q=>"Results for “"+q+"”",none:"Nothing found yet. Try another word, or browse a category.",
+sample:"Sample data for this draft. Shop names and prices come from our research notes; the status badges are examples.",more:"More shops are being added in this area.",
+mTitle:"Message to the shop",mShop:"What the shop receives (Indonesian)",mYou:"In your language",copy:"Copy message",copied:"Copied",
+mDraft:"Draft only: WhatsApp does not open yet. Taps counted for this shop in this browser:",open:"Open WhatsApp",
+rT:"What changed?",rB:["Price changed","Shop closed","Wrong phone or opening hours"],rDone:"Thanks. Noted (draft, nothing was sent).",
+qrT:"Scan for prices",qrH:"One QR per shop. It opens the shop page with an English, Korean, Chinese and Indonesian switch. Print is turned off in this preview.",qrS:"Sample QR",
+ownT:"Free price list for shops",ownB:"On the live site this button opens a WhatsApp chat with the Bahati team. In this draft nothing is sent.",close:"Close",
+foot:"Bahati · Batam local price guide (working name) · Draft",price:"Price"},
+zh:{tag:"巴淡岛本地价格",h1:"巴淡岛真实价格，有人亲自核实。",sub:"按摩、洗衣、海鲜的价目表都在这里。每个价格都标明最后核实日期。",ph:"试试“按摩 价格”或“洗衣 上门取送”",go:"搜索",pop:"热门搜索",popQ:["巴淡岛 按摩 价格","洗衣 上门取送","海鲜 价格"],
+need:"你需要什么？",live:"已上线",soon:"即将推出",areas:"覆盖的四个区域",fresh:"我们如何保持价格最新",
+onsite:"实地核实",shop:"店家更新",needs:"待核实",
+dOnsite:"我们到店亲眼看过价目表。",dShop:"店家自己更新了价格。",dNeeds:"超过30天未核实，或还没有价目表。去之前请先问店家。",
+rule:"每张价格卡都会计算距上次核实的天数，超过30天会自动变成“待核实”。",d0:"第0天",d30:"第30天",
+recent:"本草稿中的店家",oT:"在巴淡岛开店？",oB:"免费获得英文、韩文、中文、印尼文电子价目表，以及可打印的柜台二维码卡。",oBtn:"领取免费价目表",
+last:"最后核实",notYet:"尚未核实",wa:"WhatsApp 咨询",qr:"店铺二维码价目表",rep:"信息有误？",notes:"注意事项",home:"首页",
+shops:n=>n+" 家店",tbc:"尚未收集价目表",fixed:"固定价格菜品",market:"时价海鲜",mNote:"价格每天变动。按每100克或每公斤标示，并注明核实日期。",
+empty:"暂无价格，核实后补上。",unitH:"单位",dateH:"核实日期",item:"项目",all:"全部区域",areaTbc:"区域待确认",
+catTitle:c=>"巴淡岛"+c+"价格",res:q=>"“"+q+"”的搜索结果",none:"暂无结果。换个关键词，或按类别浏览。",
+sample:"本草稿使用示例数据。店名和价格来自我们的调研笔记，状态标签仅为示例。",more:"此区域正在增加更多店家。",
+mTitle:"发给店家的消息",mShop:"店家收到的内容（印尼文）",mYou:"你的语言",copy:"复制消息",copied:"已复制",
+mDraft:"草稿：暂不会打开 WhatsApp。本浏览器对此店的点击次数：",open:"打开 WhatsApp",
+rT:"哪里变了？",rB:["价格变了","店已关门","电话或营业时间有误"],rDone:"谢谢，已记录（草稿，未发送）。",
+qrT:"扫码看价格",qrH:"每家店一个二维码，打开后可切换英文、韩文、中文、印尼文。此预览中打印功能已关闭。",qrS:"示例二维码",
+ownT:"店家免费价目表",ownB:"正式网站上，此按钮会打开与 Bahati 团队的 WhatsApp 对话。草稿中不会发送任何内容。",close:"关闭",
+foot:"Bahati · 巴淡岛本地价格指南（暂定名）· 草稿",price:"价格"},
+id:{tag:"Harga lokal Batam",h1:"Harga di Batam, dicek langsung oleh orang sungguhan.",sub:"Daftar harga spa, laundry, dan seafood dalam satu tempat. Setiap harga menunjukkan kapan terakhir dicek.",ph:"Coba “harga pijat” atau “laundry antar jemput”",go:"Cari",pop:"Populer",popQ:["harga pijat batam","laundry antar jemput","harga seafood"],
+need:"Butuh apa?",live:"Sudah ada",soon:"Segera hadir",areas:"Empat area kami",fresh:"Cara kami menjaga harga tetap baru",
+onsite:"Dicek di lokasi",shop:"Diperbarui toko",needs:"Perlu dicek",
+dOnsite:"Kami datang dan melihat daftar harganya sendiri.",dShop:"Toko memperbarui harganya sendiri.",dNeeds:"Belum dicek lebih dari 30 hari, atau belum ada daftar harga. Tanyakan ke toko sebelum datang.",
+rule:"Setiap kartu harga menghitung hari sejak pengecekan terakhir. Setelah 30 hari, otomatis berubah menjadi “Perlu dicek”.",d0:"Hari 0",d30:"Hari 30",
+recent:"Toko dalam draf ini",oT:"Punya usaha di Batam?",oB:"Dapatkan daftar harga digital gratis dalam bahasa Inggris, Korea, Mandarin, dan Indonesia, plus kartu QR untuk meja kasir.",oBtn:"Minta daftar harga gratis",
+last:"Terakhir dicek",notYet:"Belum dicek",wa:"Tanya via WhatsApp",qr:"Lembar harga QR toko",rep:"Laporkan info salah",notes:"Perlu diketahui",home:"Beranda",
+shops:n=>n+" tempat",tbc:"Daftar harga belum dikumpulkan",fixed:"Menu harga tetap",market:"Seafood harga pasar",mNote:"Harga berubah tiap hari. Ditulis per 100 g atau per kg, dengan tanggal pengecekan.",
+empty:"Belum ada harga. Akan kami tambahkan setelah dicek.",unitH:"Satuan",dateH:"Dicek",item:"Item",all:"Semua area",areaTbc:"Area belum dipastikan",
+catTitle:c=>"Harga "+c+" di Batam",res:q=>"Hasil untuk “"+q+"”",none:"Belum ada hasil. Coba kata lain, atau lihat kategori.",
+sample:"Data contoh untuk draf ini. Nama toko dan harga dari catatan riset kami; status lencana hanya contoh.",more:"Toko lain di area ini sedang ditambahkan.",
+mTitle:"Pesan ke toko",mShop:"Yang diterima toko (Bahasa Indonesia)",mYou:"Dalam bahasa Anda",copy:"Salin pesan",copied:"Tersalin",
+mDraft:"Hanya draf: WhatsApp belum terbuka. Jumlah ketukan untuk toko ini di browser ini:",open:"Buka WhatsApp",
+rT:"Apa yang berubah?",rB:["Harga berubah","Toko tutup","Nomor atau jam buka salah"],rDone:"Terima kasih. Dicatat (draf, tidak ada yang dikirim).",
+qrT:"Pindai untuk harga",qrH:"Satu QR per toko. Membuka halaman toko dengan pilihan bahasa Inggris, Korea, Mandarin, dan Indonesia. Cetak dimatikan di pratinjau ini.",qrS:"QR contoh",
+ownT:"Daftar harga gratis untuk toko",ownB:"Di situs asli, tombol ini membuka chat WhatsApp dengan tim Bahati. Di draf ini tidak ada yang dikirim.",close:"Tutup",
+foot:"Bahati · Panduan harga lokal Batam (nama sementara) · Draf",price:"Harga"}};
+
+const CATS=[
+{id:"spa",live:1,n:{en:"Spa & massage",zh:"按摩·水疗",id:"Spa & pijat"},d:{en:"Treatment menus and packages",zh:"护理项目与套餐",id:"Menu perawatan dan paket"},k:"massage spa pijat 按摩 水疗 reflexology foot balinese swedish"},
+{id:"seafood",live:1,n:{en:"Restaurant",zh:"餐厅",id:"Restoran"},d:{en:"Set prices and market prices",zh:"固定价与时价",id:"Harga tetap dan harga pasar"},k:"seafood 海鲜 ikan crab kepiting 螃蟹 prawn udang restaurant 餐厅"},
+{id:"cafe",live:1,n:{en:"Café & Bar",zh:"咖啡·酒吧",id:"Kafe & Bar",ko:"카페·바",ja:"カフェ・バー"},d:{en:"Cafés, desserts, bars",zh:"咖啡、甜点、酒吧",id:"Kafe, dessert, bar"},k:"cafe café coffee kopi 咖啡 bar pub 酒吧 bakery dessert rooftop"},
+{id:"laundry",live:1,n:{en:"Laundry",zh:"洗衣",id:"Laundry"},d:{en:"Pickup, delivery and express",zh:"上门取送与加急",id:"Antar jemput dan ekspres"},k:"laundry wash dobi cuci 洗衣 pickup iron setrika"},
+{id:"rental",n:{en:"Motorbike & car rental",zh:"摩托车·汽车租赁",id:"Sewa motor & mobil"}},
+{id:"tour",n:{en:"Tours & travel",zh:"旅游·旅行社",id:"Tur & travel"}},
+{id:"cleaning",n:{en:"Home cleaning",zh:"家政清洁",id:"Jasa bersih-bersih"}},
+{id:"moving",n:{en:"Moving & pickup truck",zh:"搬家·货车",id:"Pindahan & pick up"}}];
+
+const AREAS=[
+{id:"nagoya",n:"Nagoya",d:{en:"Main shopping and hotel area",zh:"主要购物与酒店区",id:"Pusat belanja dan hotel"}},
+{id:"harbour-bay",n:"Harbour Bay",d:{en:"Ferry gateway from Singapore",zh:"新加坡渡轮入口",id:"Pintu masuk feri dari Singapura"}},
+{id:"bengkong",n:"Bengkong",d:{en:"Local neighbourhoods",zh:"本地生活区",id:"Kawasan warga lokal"}},
+{id:"batam-center",n:"Batam Centre",d:{en:"Malls, ferry terminal, offices",zh:"商场、码头、办公区",id:"Mal, terminal feri, perkantoran"}}];
+
+const L=(en,zh,id)=>({en,zh,id});
+const M60=L("60 min","60分钟","60 menit"),M90=L("90 min","90分钟","90 menit");
+const Q=(en,zh,id,ko,ja)=>({en,zh,id,ko,ja});
+/* Shop data from the "바탐 생활" notes (2026-12-20). Only public facts: no personal ratings, memos or distances. */
+const LAUNDRY=Q("Laundry","洗衣店","Laundry","세탁소","ランドリー"),LPICK=Q("Laundry with pickup","可上门取送的洗衣店","Laundry antar jemput","픽업 세탁소","ランドリー（集配あり）");
+const HKDS=Q("Hong Kong dim sum","港式点心","Dim sum Hong Kong","홍콩식 딤섬","香港式点心"),SICH=Q("Sichuan hotpot","四川火锅","Hotpot Sichuan","사천 훠궈","四川火鍋");
+const T_MSG=Q("Massage & reflexology","按摩·足疗","Pijat & refleksi","마사지·발 반사요법","マッサージ・リフレクソロジー"),T_SPA=Q("Massage & spa","按摩·水疗","Pijat & spa","마사지·스파","マッサージ・スパ"),T_WELL=Q("Wellness & beauty","养生·美容","Wellness & kecantikan","웰니스·뷰티","ウェルネス・ビューティー"),T_CAFE=Q("Café","咖啡馆","Kafe","카페","カフェ"),T_KOPI=Q("Kopitiam","咖啡店（Kopitiam）","Kopitiam","코피티암","コピティアム"),T_DESS=Q("Dessert café","甜品咖啡馆","Kafe dessert","디저트 카페","デザートカフェ"),T_BAKE=Q("Bakery café","烘焙咖啡馆","Bakery & kafe","베이커리 카페","ベーカリーカフェ"),T_BEACH=Q("Beachfront café & bar","海边咖啡·酒吧","Kafe & bar tepi pantai","해변 카페·바","ビーチフロントのカフェ・バー"),T_BAR=Q("Bar","酒吧","Bar","바","バー"),T_PUB=Q("Pub","酒吧（Pub）","Pub","펍","パブ"),T_ROOF=Q("Rooftop bar","屋顶酒吧","Bar rooftop","루프탑 바","ルーフトップバー");
+const STORES=[
+{id:"aaram-aston",cat:"spa",myRating:null,mapLink:"https://www.google.com/maps/search/?api=1&query=1.1427764,104.0201855",name:"Aaram Aston (ASTON Batam Spa)",area:"nagoya",status:"onsite",checked:"2026-12-17",code:"BTM-SPA1",wa:"628116635777",phone:"+62 811-6635-777",addr:"ASTON Batam Hotel & Residence, Kampung Pelita",
+ type:Q("Hotel spa","酒店水疗","Spa hotel","호텔 스파","ホテルスパ"),
+ tag:Q("Inside a hotel · Balinese, Swedish and couple packages","酒店内 · 巴厘式、瑞典式按摩和情侣套餐","Di dalam hotel · pijat Bali, Swedia, dan paket pasangan","호텔 안 스파 · 발리 전통·스웨디시·커플 패키지","ホテル内 · バリ式・スウェーデン式マッサージ、カップルパッケージ"),
+ sum:L("8 treatments from Rp 328k · couple package Rp 898k","8种护理 Rp 328k 起 · 情侣套餐 Rp 898k","8 perawatan mulai Rp 328k · paket pasangan Rp 898k"),
+ secs:[{t:L("Treatments","单项护理","Perawatan"),cols:[M60,M90],rows:[
+  [L("Traditional Balinese Massage","传统巴厘按摩","Pijat Tradisional Bali"),[328000,498000]],
+  [L("Lomi Lomi Massage","Lomi Lomi 按摩","Pijat Lomi Lomi"),[328000,498000]],
+  [L("Aromatherapy Stress Relieve","芳香疗法减压按摩","Aromaterapi Pereda Stres"),[328000,498000]],
+  [L("Gentlemen Deep Tissue","男士深层组织按摩","Deep Tissue Pria"),[328000,498000]],
+  [L("Swedish Massage","瑞典式按摩","Pijat Swedia"),[328000,498000]],
+  [L("Tired Foot","足部舒缓","Pijat Kaki Lelah"),[328000,null]],
+  [L("Head to Back","头部至背部按摩","Kepala hingga Punggung"),[328000,null]],
+  [L("Four Hands Massage","四手按摩","Pijat Empat Tangan"),[null,498000]]]},
+ {t:L("Packages · 90 min","套餐 · 90分钟","Paket · 90 menit"),cols:[L("Price","价格","Harga")],rows:[
+  [L("Asmaradhana Healing","Asmaradhana 疗愈","Asmaradhana Healing"),[698000],L("1 person","1人","1 orang")],
+  [L("Dream Date Wellness Journey","Dream Date 情侣疗程","Dream Date Wellness Journey"),[898000],L("Couple","情侣","Pasangan")]]}],
+ notes:[L("Ask whether tax and service charge are included when you book.","预约时请确认是否含税及服务费。","Tanyakan apakah sudah termasuk pajak dan biaya layanan saat reservasi.")]},
+{id:"orange-laundry",cat:"laundry",name:"Orange Laundry",area:"nagoya",rating:"5.0",reviews:"3",status:"needs",checked:null,code:"BTM-LDR2",wa:"6281270677977",phone:"+62 812-7067-7977",mapLink:"https://maps.google.com/?cid=9797967320156118854",addr:"Komp. Pasar Pelita, Jl. Teuku Umar No.5 Blok K",
+ type:LAUNDRY,tag:Q("Inside Pasar Pelita market","位于 Pelita 市场内","Di dalam Pasar Pelita","펠리타 시장 안쪽","プリタ市場の中")},
+{id:"hose-laundry",cat:"laundry",pickup:1,name:"Hose Laundry",area:"nagoya",rating:"4.5",reviews:"87",status:"needs",checked:null,code:"BTM-LDR3",wa:"6281268833180",phone:"+62 812-6883-3180",mapLink:"https://maps.google.com/?cid=10901360353617756818",addr:"Jl. Imam Bonjol, Komp. Rusun Kampung Utama Atas Blok A No.12B",hours:[["d","07:30–20:30"]],
+ type:LPICK,tag:Q("Free pickup and delivery in Nagoya · bedcovers and sneakers too","Nagoya 区免费上门取送 · 也洗被子和球鞋","Antar jemput gratis di Nagoya · bisa bedcover dan sepatu olahraga","나고야 무료 픽업·배달 · 이불·운동화 세탁","ナゴヤ地区は無料集配 · 布団やスニーカーも対応")},
+{id:"laundry-maja",cat:"laundry",name:"Laundry Maja",area:"nagoya",rating:"5.0",reviews:"1",status:"needs",checked:null,code:"BTM-LDR4",wa:"6282171657912",phone:"+62 821-7165-7912",mapLink:"https://maps.google.com/?cid=13317527042287974203",addr:"Jl. Pelita VII A No.12, Kampung Pelita",
+ type:LAUNDRY,tag:Q("Express laundry in Kampung Pelita","Kampung Pelita 的快洗店","Laundry ekspres di Kampung Pelita","캄풍 펠리타 · 익스프레스 세탁","カンプン・プリタ（Pelita）のスピード仕上げ")},
+{id:"laundry-qta",cat:"laundry",name:"Laundry Q'ta",area:"nagoya",rating:"4.0",reviews:"1",status:"needs",checked:null,code:"BTM-LDR5",wa:"6281270061622",phone:"+62 812-7006-1622",mapLink:"https://maps.google.com/?cid=7633811876407158837",addr:"Ruko Ocean, Jl. Raden Patah No.6, Kampung Pelita",
+ type:LAUNDRY,tag:Q("Shophouse south of Pelita · one review says it's tidy","Pelita 南边的店屋 · 有评价说店面整洁","Ruko di selatan Pelita · menurut satu ulasan, tempatnya rapi","펠리타 남쪽 루코 · 매장이 깔끔하다는 평","プリタ（Pelita）南側のショップハウス · 店内がきれいとの口コミ")},
+{id:"shiny-express",cat:"laundry",pickup:1,name:"Shiny Express",area:"nagoya",rating:"4.8",reviews:"72",status:"needs",checked:null,code:"BTM-LDR6",wa:"6282227266416",phone:"+62 822-2726-6416",mapLink:"https://maps.google.com/?cid=10479708883045857911",addr:"Ruko Windsor Blok 1, Jl. Pembangunan No.12 Lt.1",hours:[["ms","08:00–20:00"]],
+ type:LPICK,tag:Q("Free pickup and delivery (antar jemput)","免费上门取送","Antar jemput gratis","무료 픽업·배달","無料集配")},
+{id:"sparkling-express",cat:"laundry",name:"Sparkling Express",area:"nagoya",rating:"4.7",reviews:"165",status:"needs",checked:null,code:"BTM-LDR7",wa:"6282289361188",phone:"+62 822-8936-1188",mapLink:"https://maps.google.com/?cid=12371619611065829198",addr:"Windsor Phase 1 Blok 1 Lt.1 No.24, Lubuk Baja",hours:[["d","~20:00"]],
+ type:LAUNDRY,tag:Q("Express laundry","快洗","Laundry ekspres","익스프레스 세탁","スピード仕上げ")},
+{id:"prime-wash",cat:"laundry",pickup:1,name:"Prime Wash",area:"nagoya",rating:"5.0",reviews:"80",status:"needs",checked:null,code:"BTM-LDR8",wa:"6281265110875",phone:"+62 812-6511-0875",mapLink:"https://maps.google.com/?cid=6757764279422486017",addr:"Ruko Seraya Mas Centre Blok B No.5 (Depan Hotel Nagoya Hills)",hours:[["d","08:00–21:30"]],
+ type:LPICK,tag:Q("7-hour express · hotel pickup and delivery","7小时快洗 · 到酒店取送","Ekspres 7 jam · antar jemput ke hotel","7시간 익스프레스 · 호텔 픽업·배달","7時間仕上げ · ホテルへの集配")},
+{id:"doc-nagoya",cat:"laundry",pickup:1,name:"DOC Nagoya",area:"nagoya",rating:"4.7",reviews:"26",status:"needs",checked:null,code:"BTM-LDR9",wa:"628116668225",phone:"+62 811-6668-225",mapLink:"https://maps.google.com/?cid=10599589500911783032",addr:"Komp. Ruko Polaris Sakti Blok A No.3, Lubuk Baja",hours:[["d","~20:30"]],
+ type:LPICK,tag:Q("Standard procedures · pickup and delivery","标准流程 · 上门取送","Sesuai SOP · antar jemput","표준 SOP 운영 · 픽업·배달","標準手順に沿って作業 · 集配あり")},
+{id:"360-laundry-penuin",cat:"laundry",pickup:1,myRating:null,name:"360° Laundry Penuin",area:"nagoya",rating:"4.6",reviews:"51",status:"onsite",checked:"2026-12-18",code:"BTM-LDR1",wa:"6282172334556",phone:"0821-7233-4556 (WhatsApp chat only)",noCall:1,mapLink:"https://maps.google.com/?cid=12366612272090748733",addr:"Ruko Penuin Center Blok V No.8, Batu Selicin",hours:[["d","08:00–20:00"]],
+ type:LPICK,
+ tag:Q("Wash & iron pickup · pay by BCA transfer","洗衣熨烫上门取送 · BCA转账付款","Antar jemput cuci setrika · bayar lewat transfer BCA","세탁+다림질 픽업 · BCA 이체 결제","洗濯＋アイロンの集配 · BCA振込払い"),
+ price:{t:Q("Wash & iron from Rp 9k/kg","洗衣熨烫 每公斤 Rp 9k 起","Cuci setrika mulai Rp 9k/kg","세탁+다림질 kg당 Rp 9k부터","洗濯＋アイロン 1kgあたりRp 9kから")},
+ sum:L("Pickup from Rp 50k · express from Rp 80k","上门取送 Rp 50k 起 · 加急 Rp 80k 起","Antar jemput mulai Rp 50k · ekspres mulai Rp 80k"),
+ secs:[{t:L("Pickup and delivery · minimum charge","上门取送 · 最低收费","Antar jemput · biaya minimum"),cols:[L("Regular · 48 h","普通 · 48小时","Reguler · 48 jam"),L("Express · 3–5 h","加急 · 3–5小时","Ekspres · 3–5 jam")],rows:[
+  [Q("Penuin · Nagoya · Jodoh · Baloi","Penuin · Nagoya · Jodoh · Baloi","Penuin · Nagoya · Jodoh · Baloi","페누인 · 나고야 · 조도 · 발로이","Penuin · Nagoya · Jodoh · Baloi"),[50000,80000]],
+  [Q("Batam Centre · Sei Panas · Sukajadi · Bengkong","Batam Centre · Sei Panas · Sukajadi · Bengkong","Batam Centre · Sei Panas · Sukajadi · Bengkong","바탐 센터 · 세이파나스 · 수카자디 · 벵콩","Batam Centre · Sei Panas · Sukajadi · Bengkong"),[80000,120000]]]},
+ {t:Q("Price list","价目表","Daftar harga","가격표","料金表"),cols:[Q("Price","价格","Harga","가격","価格")],rows:[
+  [Q("Wash & iron, 5 kg or more · per kg","洗衣熨烫，5公斤以上 · 每公斤","Cuci setrika, 5 kg ke atas · per kg","세탁+다림질 5kg 이상 · kg당","洗濯＋アイロン 5kg以上・1kgあたり"),[9000]],
+  [Q("Wash & iron, under 5 kg · per kg","洗衣熨烫，不足5公斤 · 每公斤","Cuci setrika, di bawah 5 kg · per kg","세탁+다림질 5kg 미만 · kg당","洗濯＋アイロン 5kg未満・1kgあたり"),[10000]],
+  [Q("Wash & fold, min. 5 kg · per kg","洗衣折叠，最少5公斤 · 每公斤","Cuci lipat, min. 5 kg · per kg","세탁+개기 최소 5kg · kg당","洗濯＋たたみ 最低5kg・1kgあたり"),[6000]],
+  [Q("Bedcover · single","被子 · 单人","Bedcover · single","이불 · 싱글","掛け布団・シングル"),[30000]],
+  [Q("Bedcover · double","被子 · 双人","Bedcover · double","이불 · 더블","掛け布団・ダブル"),[40000]],
+  [Q("Bedcover · jumbo","被子 · 特大","Bedcover · jumbo","이불 · 점보","掛け布団・ジャンボ"),[50000]],
+  [Q("Bedcover cover","被套","Sarung bedcover","이불 커버","布団カバー"),[25000]],
+  [Q("Bed sheet · single","床单 · 单人","Sprei · single","시트 · 싱글","シーツ・シングル"),[10000]],
+  [Q("Bed sheet · double","床单 · 双人","Sprei · double","시트 · 더블","シーツ・ダブル"),[15000]],
+  [Q("Mattress · single","床垫 · 单人","Kasur · single","매트리스 · 싱글","マットレス・シングル"),[30000]],
+  [Q("Mattress · double","床垫 · 双人","Kasur · double","매트리스 · 더블","マットレス・ダブル"),[40000]],
+  [Q("Blanket · small","毯子 · 小","Selimut · kecil","담요 · 소","毛布・小"),[15000]],
+  [Q("Blanket · medium","毯子 · 中","Selimut · sedang","담요 · 중","毛布・中"),[20000]],
+  [Q("Blanket · large","毯子 · 大","Selimut · besar","담요 · 대","毛布・大"),[30000]],
+  [Q("Curtain · per metre","窗帘 · 每米","Gorden · per meter","커튼 · 1m당","カーテン・1mあたり"),[10000]],
+  [Q("Express surcharge · per kg or piece","加急附加费 · 每公斤或每件","Tambahan ekspres · per kg atau pcs","익스프레스 추가 · kg·개당","特急追加料金・1kgまたは1点あたり"),[5000]],
+  [Q("Express surcharge · bedcover","加急附加费 · 被子","Tambahan ekspres · bedcover","익스프레스 추가 · 이불","特急追加料金・掛け布団"),[10000]]]}],
+ notes:[L("Pickup is for wash and iron only, minimum 3 kg.","上门取送仅限洗衣熨烫，最少3公斤。","Antar jemput hanya untuk cuci dan setrika, minimal 3 kg."),
+  L("Pay by bank transfer before delivery.","送回前需先银行转账付款。","Bayar lewat transfer bank sebelum diantar."),
+  Q("No cash or QRIS. When you book, send your name, WhatsApp number, address and location.","不收现金或QRIS。预约时请发送姓名、WhatsApp号码、地址和定位。","Tidak menerima tunai atau QRIS. Saat memesan, kirim nama, nomor WhatsApp, alamat, dan lokasi.","현금·QRIS는 안 돼요. 신청할 때 이름, WhatsApp 번호, 주소, 위치를 보내야 해요.","現金・QRISは使えません。申し込み時に名前、WhatsApp番号、住所、位置情報を送ってください。"),
+  Q("Pickup times · Penuin/Nagoya: 11–12, 13–15, 17–18 · Batam Centre/Bengkong: 9–11, 15–17","上门时间 · Penuin/Nagoya：11–12点、13–15点、17–18点 · Batam Centre/Bengkong：9–11点、15–17点","Jam antar jemput · Penuin/Nagoya: 11–12, 13–15, 17–18 · Batam Centre/Bengkong: 9–11, 15–17","픽업·배달 시간 · 페누인·나고야 11~12시, 13~15시, 17~18시 · 바탐센터·벵콩 9~11시, 15~17시","集配時間・プヌイン/ナゴヤ：11〜12時、13〜15時、17〜18時・バタムセンター/ベンコン：9〜11時、15〜17時"),
+  Q("My 18 Dec 2026 receipt charged Rp 10k/kg for 7.6 kg, although the list says Rp 9k/kg for 5 kg or more.","我2026年12月18日的收据按每公斤 Rp 10k 收了7.6公斤，虽然价目表写5公斤以上每公斤 Rp 9k。","Struk saya 18 Des 2026 menagih Rp 10k/kg untuk 7,6 kg, padahal daftar harga menulis Rp 9k/kg untuk 5 kg ke atas.","2026-12-18 영수증에서는 7.6kg을 kg당 Rp 10k로 받았어요. 가격표에는 5kg 이상 Rp 9k/kg로 적혀 있어요.","2026年12月18日のレシートでは7.6kgを1kgあたりRp 10kで請求されました。料金表では5kg以上はRp 9k/kgです。"),
+  L("Complaints only within 48 hours of the shop's WhatsApp “laundry done” message, with an unedited video of opening the package.","投诉须在收到店家 WhatsApp“洗好了”通知后48小时内提出，并附未剪辑的开包视频。","Komplain hanya dalam 48 jam sejak pesan WhatsApp “laundry selesai”, dengan video buka paket tanpa edit."),
+  L("Laundry not collected for over a month may be thrown away or donated.","超过一个月未取的衣物可能会被处理或捐出。","Cucian yang tidak diambil lebih dari sebulan bisa dibuang atau disumbangkan.")]},
+{id:"washee-washee",cat:"laundry",name:"Washee Washee",area:"nagoya",rating:"4.9",reviews:"48",status:"needs",checked:null,code:"BTM-LDR10",wa:"6282287595268",phone:"+62 822-8759-5268",mapLink:"https://maps.google.com/?cid=14308636539827974528",addr:"Komplek Ruko Nagoya Newton Blok O No.8, Lubuk Baja",
+ type:LAUNDRY,tag:Q("Laundry and dry cleaning","普通洗衣和干洗","Laundry dan dry cleaning","일반 세탁 + 드라이클리닝","通常の洗濯とドライクリーニング")},
+/* Restaurant (internal category id "seafood") */
+{id:"renuin-restaurant",cat:"seafood",sub:"seafood",seafood:1,name:"Renuin Restaurant",area:"nagoya",rating:"4.7",reviews:"1,911",status:"needs",checked:null,mapLink:"https://maps.google.com/?cid=10458716886581761149",addr:"Nagoya Hill Mall Lt2, Lubuk Baja Kota, Kec. Lubuk Baja",hours:[["d","10:00–22:00"]],price:{k:"pp",v:"Rp 60k–150k"},
+ type:Q("Seafood & Indonesian","海鲜与印尼菜","Seafood & Nusantara","해산물·누산따라","シーフード＆インドネシア料理"),tag:Q("Spacious hall with seats for families and groups","宽敞大厅，适合家庭和团体","Ruang luas, cocok untuk keluarga dan rombongan","넓고 쾌적한 홀 · 가족·단체석","広いホール · 家族や団体向けの席")},
+{id:"wey-wey-seafood",cat:"seafood",sub:"seafood",seafood:1,name:"Wey Wey Seafood",area:"harbour-bay",rating:"4.2",reviews:"4,429",status:"needs",checked:null,phone:"+62 813-7226-2420",mapLink:"https://maps.google.com/?cid=6440946071869596069",addr:"Harbour Bay Downtown, Jl. Duyung, Sungai Jodoh, Kec. Batu Ampar",hours:[["d","10:30–00:30"]],price:{k:"pp",v:"Rp 184k–460k"},
+ type:Q("Live seafood","活海鲜","Seafood hidup","라이브 해산물","活魚・海鮮"),tag:Q("Large restaurant with sea view","大型餐厅，可看海景","Restoran besar dengan pemandangan laut","대형 · 오션뷰","大型店 · オーシャンビュー")},
+{id:"sei-enam-seafood",cat:"seafood",sub:"seafood",seafood:1,name:"Sei Enam Seafood",area:"harbour-bay",rating:"4.7",reviews:"747",status:"needs",checked:null,phone:"+62 813-7272-7272",mapLink:"https://maps.google.com/?cid=18433722094007201667",addr:"Jl. Harbour Bay Jl. Duyung No.11 (R-11 Blok R), Sungai Jodoh, Kec. Batu Ampar",hours:[["d","10:30–21:30"]],price:{k:"pp",v:"Rp 250k–500k"},
+ type:Q("Seafood","海鲜","Seafood","해산물","シーフード"),tag:Q("Air-conditioned indoor and outdoor seating","有冷气的室内座位和户外座位","Ruang ber-AC dan tempat duduk di luar ruangan","냉방 실내 + 야외석","冷房の効いた室内席と屋外席")},
+{id:"nagoya-thamrin-kopitiam",cat:"seafood",sub:"local",name:"Nagoya Thamrin Kopitiam",area:"nagoya",rating:"4.5",reviews:"548",status:"needs",checked:null,mapLink:"https://maps.google.com/?cid=2296966100740814213",addr:"Komplek Nagoya Thamrin City Tower A Lt 1, Jl. Imam Bonjol No.1, Lubuk Baja",hours:[["d","06:30–23:30"]],price:{k:"pp",v:"Rp 25k–75k"},
+ type:Q("Kopitiam & food stalls","咖啡店·小吃档","Kopitiam & food stall","코피티암·푸드코트","コピティアム・屋台"),tag:Q("Locals' spot for breakfast and late meals, many stalls","本地人吃早餐和宵夜的地方，摊位多","Tempat warga lokal sarapan dan makan larut malam, banyak kios","현지인 아침·야식 명소 · 여러 스탠드","地元の人が朝食や夜食に通う店 · 屋台多数")},
+{id:"aroma-signature",cat:"seafood",sub:"local",name:"Aroma Signature",area:"batam-center",rating:"4.9",reviews:"3,646",status:"needs",checked:null,phone:"+62 822-8660-5551",mapLink:"https://maps.google.com/?cid=1702474189948892983",addr:"Komplek Limindo Trade Centre Blok A No.8, Taman Baloi, Kec. Batam Kota",hours:[["d","07:00–24:00"]],price:{k:"pp",v:"Rp 25k–50k"},
+ type:Q("Padang & Indonesian","巴东菜与印尼菜","Padang & Nusantara","파당·누산따라","パダン料理＆インドネシア料理"),tag:Q("Modern, cosy hall with outdoor seats","现代舒适的大厅，有户外座位","Ruang modern dan nyaman, ada tempat duduk di luar ruangan","모던하고 아늑한 홀 · 야외석","モダンで居心地のよいホール · 屋外席")},
+{id:"bhinneka-resto",cat:"seafood",sub:"local",name:"Bhinneka Resto",area:"batam-center",rating:"4.8",reviews:"4,250",status:"needs",checked:null,phone:"+62 812-6648-4745",mapLink:"https://maps.google.com/?cid=5100562372888587078",addr:"Limindo Trade Center 2 Blok A No.13-14, Jl. Bakal, Taman Baloi, Kec. Batam Kota",hours:[["d","10:30–22:00"]],price:{k:"pp",v:"Rp 50k–200k"},
+ type:Q("Indonesian resto & café","印尼餐厅·咖啡馆","Resto & kafe Indonesia","인도네시아 식당·카페","インドネシア料理＆カフェ"),tag:Q("Traditional Indonesian interior, outdoor seats · book ahead on weekends","传统印尼风格装潢，有户外座位 · 周末建议预约","Interior tradisional, ada tempat duduk di luar ruangan · sebaiknya reservasi saat akhir pekan","전통 인테리어·야외석 · 주말 예약 권장","伝統的な内装と屋外席 · 週末は予約がおすすめ")},
+{id:"pagi-sore-batam",cat:"seafood",sub:"local",name:"Pagi Sore Batam",area:"batam-center",rating:"4.7",reviews:"1,066",status:"needs",checked:null,phone:"+62 821-3240-1973",mapLink:"https://maps.google.com/?cid=6433163661727572367",addr:"Komplek Dermaga Sukajadi, Jl. Jenderal Sudirman Blok RF, Baloi Permai, Kec. Batam Kota",hours:[["d","10:00–22:00"]],
+ price:{t:Q("Rendang set from Rp 48.4k","仁当套餐 Rp 48.4k 起","Paket rendang mulai Rp 48.4k","렌당 정식 Rp 48.4k부터","ルンダン定食 Rp 48.4kから")},
+ type:Q("Nasi Padang (Minang)","巴东饭（米南）","Nasi Padang (Minang)","나시파당(미낭)","ナシパダン（ミナン）"),tag:Q("Nasi Padang from Jakarta, opened June 2026 · VIP rooms, outdoor seats","来自雅加达的巴东饭，2026年6月开业 · VIP包间、户外座位","Nasi Padang dari Jakarta, buka Juni 2026 · ruang VIP, tempat duduk di luar ruangan","2026년 6월 오픈한 자카르타 나시파당 · VIP룸·야외석","ジャカルタ発のナシパダン、2026年6月開店 · VIPルーム、屋外席")},
+{id:"si-fang-yuan-thamrin",cat:"seafood",sub:"other",name:"Si Fang Yuan Thamrin",area:"nagoya",rating:"4.9",reviews:"840",status:"needs",checked:null,phone:"+62 811-7004-4448",mapLink:"https://maps.google.com/?cid=4827139826727575329",addr:"Ruko Jl. Nagoya Thamrin City No.9-12, Lubuk Baja",hours:[["d","07:00–22:00"]],price:{k:"menu",v:"Rp 31.8k–48.8k"},
+ type:HKDS,tag:Q("Thamrin City branch, opens at 7 a.m.","Thamrin City 分店，早上7点开门","Cabang Thamrin City, buka jam 7 pagi","탐린시티 지점 · 아침 7시부터","タムリンシティ店 · 朝7時から")},
+{id:"duck-kitchen",cat:"seafood",sub:"other",name:"Duck Kitchen",area:"nagoya",rating:"4.4",reviews:"622",status:"needs",checked:null,phone:"+62 778 7493581",mapLink:"https://maps.google.com/?cid=16033768878119562049",addr:"Nagoya Hill Mall Lt GF, Food Street, Jl. Teuku Umar No.1, Lubuk Baja",hours:[["d","10:00–21:30"]],price:{k:"menu",v:"Rp 57.5k–115k"},
+ type:Q("Roast duck & dim sum","烤鸭与点心","Bebek panggang & dim sum","오리구이·딤섬","ローストダック＆点心"),tag:Q("Casual Chinese for families at Nagoya Hill Food Street","Nagoya Hill 美食街，适合家庭的休闲中餐","Restoran Cina kasual untuk keluarga di Food Street Nagoya Hill","Nagoya Hill 푸드스트리트 · 가족용 캐주얼 중식","ナゴヤヒルのフードストリート · 家族向け中華")},
+{id:"huan-xi-huo-guo",cat:"seafood",sub:"other",name:"Huan Xi Huo Guo",area:"nagoya",rating:"4.9",reviews:"271",status:"needs",checked:null,phone:"+62 821-7324-1343",mapLink:"https://maps.google.com/?cid=8528975209757037431",addr:"Jl. Imam Bonjol dan 2 Blk. A, Lubuk Baja",hours:[["d","11:00–03:00"]],
+ type:Q("Hotpot & clam pot","火锅·啦啦煲","Hotpot & lala pot","훠궈·라라팟","火鍋・貝鍋（ララ）"),tag:Q("Hotpot open until 3 a.m. · queues on weekend evenings","营业到凌晨3点的火锅 · 周末晚上要排队","Hotpot buka sampai jam 3 pagi · antre pada malam akhir pekan","새벽 3시까지 여는 훠궈 · 주말 저녁 웨이팅","深夜3時まで営業の火鍋 · 週末の夜は待ちあり")},
+{id:"eden-restaurant",cat:"seafood",sub:"other",name:"EDEN Restaurant",area:"nagoya",rating:"4.8",reviews:"288",status:"needs",checked:null,phone:"+62 822-8731-7171",mapLink:"https://maps.google.com/?cid=8571852191835691026",addr:"Jl. Imam Bonjol, Lubuk Baja Kota, Kec. Lubuk Baja",hours:[["d","11:00–23:00"]],price:{k:"fr",v:"Rp 250k"},
+ type:Q("Contemporary dining","现代料理","Restoran kontemporer","컨템포러리 다이닝","コンテンポラリー料理"),tag:Q("Quiet, stylish dining · book ahead for dinner","安静雅致 · 晚餐建议预约","Tenang dan elegan · sebaiknya reservasi untuk makan malam","조용하고 세련된 다이닝 · 저녁 예약 권장","静かで洗練された空間 · ディナーは予約がおすすめ")},
+{id:"dimsum-mama-tjoe",cat:"seafood",sub:"other",name:"Dimsum Mama Tjoe",area:"nagoya",rating:"4.7",reviews:"450",status:"needs",checked:null,phone:"+62 778 4890449",mapLink:"https://maps.google.com/?cid=1649747263364376070",addr:"Taman Nagoya Indah Blk. A No.7, Lubuk Baja",hours:[["mf","10:00–22:00"],["ss","08:00–22:00"]],
+ price:{t:Q("Set menus around Rp 480k","套餐约 Rp 480k","Paket sekitar Rp 480k","세트 메뉴 Rp 480k대","セットメニュー約Rp 480k")},
+ type:Q("Hong Kong dim sum (no pork)","港式点心（无猪肉）","Dim sum Hong Kong (tanpa babi)","홍콩식 딤섬(돼지고기 없음)","香港式点心（豚肉なし）"),tag:Q("Next to Nagoya Foodcourt · VIP rooms","在 Nagoya Foodcourt 旁边 · 有VIP包间","Di sebelah Nagoya Foodcourt · ada ruang VIP","나고야 푸드코트 옆 · VIP룸","ナゴヤ・フードコートの隣 · VIPルームあり")},
+{id:"yi-jia-qin-family",cat:"seafood",sub:"other",name:"Yi Jia Qin Family",area:"nagoya",rating:"4.5",reviews:"408",status:"needs",checked:null,phone:"+62 812-7778-118",mapLink:"https://maps.google.com/?cid=6983563408964062414",addr:"Komplek Nagoya Newton Blok A No.16-17, Lubuk Baja",hours:[["d","11:00–22:00"]],price:{k:"pp",v:"Rp 60k–150k"},
+ type:Q("Home-style Chinese","家常中餐","Masakan rumahan Cina","가정식 중식","家庭的な中華料理"),tag:Q("A local favourite · good for birthdays and gatherings","本地人常去 · 适合生日和聚会","Favorit warga lokal · cocok untuk ulang tahun dan kumpul","현지인 단골 · 생일·모임상 환영","地元の人に人気 · 誕生日や集まりにも")},
+{id:"si-fang-yuan-dimsum",cat:"seafood",sub:"other",name:"Si Fang Yuan Dimsum",area:"nagoya",rating:"4.8",reviews:"3,285",status:"needs",checked:null,phone:"+62 811-7707-703",mapLink:"https://maps.google.com/?cid=11212100664208814918",addr:"Komplek Pertokoan Penuin Blok N No.1-3, Batu Selicin, Kec. Lubuk Baja",hours:[["d","07:00–22:00"]],price:{k:"menu",v:"Rp 23.8k–48.8k"},
+ type:HKDS,tag:Q("Hong Kong-style interior with natural light · queues on weekends","港式装潢，自然采光 · 周末要排队","Interior gaya Hong Kong, cahaya alami · antre saat akhir pekan","홍콩식 인테리어·자연광 · 주말 웨이팅","香港風の内装と自然光 · 週末は待ちあり")},
+{id:"haidilao-hot-pot",cat:"seafood",sub:"other",name:"Haidilao Hot Pot",area:"nagoya",rating:"4.9",reviews:"1,888",status:"needs",checked:null,phone:"+62 778 5515233",mapLink:"https://maps.google.com/?cid=11624750396670999842",addr:"Grand Batam Mall Lantai 2, Jl. Pembangunan, Batu Selicin, Kec. Lubuk Baja",hours:[["d","10:00–05:00"]],
+ type:SICH,tag:Q("First Batam branch, Grand Batam Mall 2F · 20% off 22:00–05:00","巴淡岛首家，Grand Batam Mall 2楼 · 22:00–05:00 八折","Cabang pertama di Batam, Grand Batam Mall lt. 2 · diskon 20% pukul 22.00–05.00","바탐 1호점 · 그랜드 바탐 몰 2층 · 22:00–05:00 20% 할인","バタム1号店 · グランドバタムモール2階 · 22時〜5時は20%オフ")},
+{id:"arch-alley",cat:"seafood",sub:"other",name:"ARCH ALLEY",area:"batam-center",rating:"4.8",reviews:"1,805",status:"needs",checked:null,phone:"+62 811-6666-130",mapLink:"https://maps.google.com/?cid=10357696289925556431",addr:"Komplek Rezeki Graha Blk C1, Sungai Panas, Kec. Batam Kota",hours:[["mt","12:00–24:00"],["fs","12:00–01:00"],["su","12:00–24:00"]],price:{k:"pp",v:"Rp 250k–500k"},
+ type:Q("Woodfire grill & pasta","柴火烧烤与意面","Panggang kayu bakar & pasta","우드파이어 그릴·파스타","薪焼きグリル＆パスタ"),tag:Q("High-ceiling hall, live music · cards only","挑高大厅，有现场音乐 · 仅限刷卡支付","Langit-langit tinggi, musik live · bayar hanya dengan kartu","높은 천장 홀·라이브 음악 · 카드 결제만","天井の高いホールと生演奏 · カードのみ")},
+{id:"wang-wang-dimsum",cat:"seafood",sub:"other",name:"Wang Wang Dimsum",area:"harbour-bay",rating:"4.8",reviews:"529",status:"needs",checked:null,phone:"+62 812-7788-8285",mapLink:"https://maps.google.com/?cid=11748539912121854434",addr:"Harbour Bay Downtown, Jl. Duyung, Sungai Jodoh, Kec. Batu Ampar",hours:[["mf","10:00–22:00"],["ss","08:00–22:00"]],
+ type:Q("Cantonese dim sum","粤式点心","Dim sum Kanton","광둥식 딤섬","広東式点心"),tag:Q("Lively hall in Harbour Bay Downtown · queues on weekend evenings","位于 Harbour Bay Downtown，店内热闹 · 周末晚上要排队","Ramai di Harbour Bay Downtown · antre pada malam akhir pekan","하버베이 다운타운 · 활기찬 홀 · 주말 저녁 웨이팅","ハーバーベイのにぎやかな店 · 週末の夜は待ちあり")},
+{id:"shu-guo-yin-xiang",cat:"seafood",sub:"other",name:"Shu Guo Yin Xiang",area:"harbour-bay",rating:"4.8",reviews:"681",status:"needs",checked:null,phone:"+62 812-7751-2229",mapLink:"https://maps.google.com/?cid=11216730544386391936",addr:"Kawasan Jl. Harbour Bay No.R-09, Sungai Jodoh, Kec. Batu Ampar",hours:[["d","11:00–22:00"]],price:{k:"pp",v:"Rp 250k–500k"},
+ type:SICH,tag:Q("Chengdu-style hotpot · booking recommended","成都风味火锅 · 建议预约","Hotpot gaya Chengdu · sebaiknya reservasi","청두식 훠궈 · 예약 권장","成都式の火鍋 · 予約がおすすめ")},
+{id:"maystar-treasure",cat:"seafood",sub:"other",name:"Maystar Treasure",area:"harbour-bay",rating:"4.9",reviews:"675",status:"needs",checked:null,phone:"+62 813-6900-304",mapLink:"https://maps.google.com/?cid=5881313200158995930",addr:"Kawasan Jl. Harbour Bay No.R-14, Sungai Jodoh, Kec. Batu Ampar",hours:[["d","10:00–22:00"]],
+ type:Q("Cantonese & dim sum","粤菜与点心","Masakan Kanton & dim sum","광둥식·딤섬","広東料理＆点心"),tag:Q("Seaside dinners and group tables","海边晚餐，适合团体","Makan malam tepi laut, meja rombongan","해변가 저녁 · 단체석","海辺のディナー · 団体席")},
+{id:"port-house",cat:"seafood",sub:"other",also:"pub",name:"Port House",area:"harbour-bay",rating:"4.5",reviews:"850",status:"needs",checked:null,phone:"+62 813-1517-1898",mapLink:"https://maps.google.com/?cid=15795711983140692765",addr:"The Promenade, Blok 8C, Harbour Bay Downtown, Jl. Duyung, Sungai Jodoh, Kec. Batu Ampar",hours:[["mt","16:00–24:00"],["f","12:00–01:00"],["sa","12:00–01:30"],["su","12:00–24:00"]],price:{k:"pp",v:"Rp 100k–250k"},
+ type:Q("Resto & bar","餐厅·酒吧","Resto & bar","레스토랑·바","レストラン＆バー"),tag:Q("Waterfront outdoor seats","水边户外座位","Tempat duduk di luar ruangan di tepi air","수변 야외석","水辺の屋外席")},
+{id:"garden-bay",cat:"seafood",sub:"other",also:"pub",name:"Garden Bay",area:"harbour-bay",rating:"4.7",reviews:"962",status:"needs",checked:null,phone:"+62 811-2222-5556",mapLink:"https://maps.google.com/?cid=12193025735285828963",addr:"Jl. Harbour Bay No.Blok 8D, Sungai Jodoh, Kec. Batu Ampar",hours:[["st","11:00–01:00"],["fs","11:00–02:00"]],price:{k:"pp",v:"Rp 150k–350k"},
+ type:Q("Italian steakhouse & bar","意式牛排馆·酒吧","Steakhouse Italia & bar","이탈리안 스테이크하우스·바","イタリアンステーキハウス＆バー"),tag:Q("Wine room, outdoor seats, live band","葡萄酒室、户外座位、现场乐队","Ruang wine, tempat duduk di luar ruangan, live band","와인룸·야외석·라이브밴드","ワインルーム · 屋外席 · 生バンド")},
+{id:"piccola-stella",cat:"seafood",sub:"other",name:"Piccola Stella",area:"batam-center",rating:"4.6",reviews:"1,887",status:"needs",checked:null,phone:"+62 822-6768-0009",mapLink:"https://maps.google.com/?cid=15692565307930548364",addr:"Ruko Dermaga Sukajadi, Jl. Jend. Sudirman Blok RH No.01, Sukajadi, Batam Kota",hours:[["d","08:30–22:00"]],price:{k:"menu",v:"Rp 88.9k–109k"},
+ type:Q("Italian","意大利菜","Italia","이탈리안","イタリアン"),tag:Q("Third-floor terrace and live music","三楼露台，有现场音乐","Teras lantai 3 dan musik live","3층 테라스·라이브 음악","3階テラスと生演奏")},
+{id:"tanyu-palace",cat:"seafood",sub:"other",name:"TANYU Palace",area:"harbour-bay",rating:"4.9",reviews:"455",status:"needs",checked:null,phone:"+62 813-7117-141",mapLink:"https://maps.google.com/?cid=2608570673910766722",addr:"Taman Pasifik, Jl. Duyung No.6, Sei Jodoh, Kec. Batu Ampar",hours:[["mf","11:00–23:00"],["ss","08:00–23:00"]],
+ price:{t:Q("Grilled fish set for two: Rp 125k per person","双人烤鱼套餐：每人 Rp 125k","Paket ikan bakar 2 orang, Rp 125k per orang","그릴드 피시 2인 세트 1인 Rp 125k","焼き魚2人セット：1人Rp 125k")},
+ type:Q("Chinese grilled fish","中式烤鱼","Ikan bakar Cina","중식 그릴드 피시","中華風焼き魚"),tag:Q("Milk tea · live music on weekend evenings · kids welcome","奶茶 · 周末晚上有现场音乐 · 欢迎带小孩","Milk tea · musik live pada malam akhir pekan · ramah anak","밀크티 · 주말 저녁 라이브 음악 · 아이 동반 가능","ミルクティー · 週末の夜は生演奏 · 子ども連れOK")},
+/* Café & Bar */
+{id:"common-space",cat:"cafe",sub:"cafe",name:"Common Space Coffee & Bar",area:"nagoya",rating:"4.5",reviews:"701",status:"needs",checked:null,mapLink:"https://maps.google.com/?cid=6274686902202985172",addr:"Kompleks Bumi Indah Blok B No.4, Jl. Imam Bonjol, Lubuk Baja",hours:[["d","08:00–24:00"]],price:{k:"menu",v:"Rp 25k–49.5k"},
+ type:Q("Coffee & bar","咖啡·酒吧","Kopi & bar","커피·바","コーヒー＆バー"),tag:Q("Café bar with coffee, cocktails and brunch","有咖啡、鸡尾酒和早午餐的咖啡酒吧","Kafe bar dengan kopi, koktail, dan brunch","커피·칵테일 카페바 · 브런치","コーヒー、カクテル、ブランチのカフェバー")},
+{id:"namaste-massage",cat:"spa",name:"Namaste Massage & Reflexology",area:"nagoya",rating:"4.4",reviews:"148",status:"needs",checked:null,phone:"+62 817-7286-8338",mapLink:"https://www.google.com/maps/search/?api=1&query=Namaste%20Massage%20%26%20Reflexology%20Batam&query_place_id=ChIJ-eG2E2uJ2TERd68bz4NIzXg",addr:"Nagoya Thamrin City, Jl. Imam Bonjol No.6, Ruko Blok G, Lubuk Baja",hours:[["d", "10:00–22:00"]],type:T_MSG,tag:Q("VIP rooms for groups, booking advised","设有团体VIP房，建议预约","Ada ruang VIP rombongan, sebaiknya reservasi","단체 VIP룸, 예약 권장","グループ用VIPルームあり、予約がおすすめ")},
+{id:"ola-massage-thamrin",cat:"spa",name:"OLA! Massage Nail & Salon",area:"nagoya",rating:"3.6",reviews:"44",status:"needs",checked:null,phone:"+62 822-8303-9090",mapLink:"https://www.google.com/maps/search/?api=1&query=OLA%21%20Massage%20Nail%20%26%20Salon%20Batam&query_place_id=ChIJL6_4n5-J2TERHr7DidAuaAs",addr:"Komplek Ruko Nagoya Thamrin City Blok D No.8-9, Lubuk Baja",hours:[["d", "09:00–21:00"]],type:T_WELL,tag:Q("Massage, nails and hair salon in one","按摩、美甲、美发一站式","Pijat, kuku, dan salon rambut","마사지·네일·헤어 한곳에서","マッサージ、ネイル、ヘアサロンが一か所に")},
+{id:"reborn-nagoya-hill",cat:"spa",name:"REBORN Batam Nagoya Hill",area:"nagoya",rating:"4.8",reviews:"2,492",status:"needs",checked:null,phone:"+62 778 7493655",mapLink:"https://www.google.com/maps/search/?api=1&query=REBORN%20Batam%20Nagoya%20Hill%20Batam&query_place_id=ChIJdeuU1IWJ2TER5NjluiRSDyc",addr:"Nagoya Hill Superblock Blok R3 - I7, Lubuk Baja",hours:[["ms", "10:00–23:00"], ["su", "09:00–23:00"]],type:T_MSG,tag:Q("Body massage, tuina and foot reflexology","全身按摩、推拿、足疗","Pijat badan, tuina, refleksi kaki","전신 마사지·추나·발 마사지","全身マッサージ、推拿、足つぼ")},
+{id:"sakura-massage",cat:"spa",name:"Sakura Massage & Spa",area:"nagoya",rating:"4.2",reviews:"312",status:"needs",checked:null,phone:"+62 778 7493773",mapLink:"https://www.google.com/maps/search/?api=1&query=Sakura%20Massage%20%26%20Spa%20Batam&query_place_id=ChIJf9hehYaJ2TERDIvfDUtTyxA",addr:"Ruko Nagoya Hill Shopping Mall Blok G No.12B R4, Lubuk Baja",hours:[["d", "09:30–22:00"]],type:T_SPA,tag:Q("Massage, body scrub and steam bath","按摩、身体磨砂、蒸汽浴","Pijat, lulur, dan mandi uap","마사지·바디 스크럽·스팀 배스","マッサージ、ボディスクラブ、スチームバス")},
+{id:"massage-central",cat:"spa",name:"Massage Central",area:"nagoya",rating:"4.8",reviews:"838",status:"needs",checked:null,phone:"+62 811-7785-509",mapLink:"https://www.google.com/maps/search/?api=1&query=Massage%20Central%20Batam&query_place_id=ChIJucnaDEKJ2TER3ezZCqYnSyo",addr:"Ruko Superblock Nagoya Hill Blok R4 No.E5, opposite A&W, Lubuk Baja",hours:[["mt", "12:00–21:00"], ["f", "12:00–22:00"], ["sa", "11:00–22:00"], ["su", "11:00–21:00"]],type:T_SPA,tag:Q("Aromatherapy and body massage","芳香疗法与全身按摩","Pijat aromaterapi dan badan","아로마 테라피·전신 마사지","アロマ、全身マッサージ")},
+{id:"berseri-spa",cat:"spa",name:"Berseri Spa Batam",area:"nagoya",rating:"4.9",reviews:"256",status:"needs",checked:null,phone:"+62 813-6788-319",mapLink:"https://www.google.com/maps/search/?api=1&query=Berseri%20Spa%20Batam%20Batam&query_place_id=ChIJa5sJXgCJ2TERqr3EXyXWW9U",addr:"Lubuk Baja Kota, Kec. Lubuk Baja",hours:[["d", "09:00–21:00"]],type:T_SPA,tag:Q("Showers, drinks and snacks after treatment","护理后提供淋浴、饮料和小吃","Ada shower, minuman, dan camilan","시술 후 샤워·음료·간식 제공","施術後にシャワー、飲み物、軽食あり")},
+{id:"spa-central-nagoya-hill",cat:"spa",name:"Spa Central Batam (Nagoya Hill)",area:"nagoya",rating:"4.6",reviews:"1,121",status:"needs",checked:null,phone:"+62 811-7785-508",mapLink:"https://www.google.com/maps/search/?api=1&query=Spa%20Central%20Batam%20%28Nagoya%20Hill%29%20Batam&query_place_id=ChIJtYLQdfGJ2TER74T-YoWfnBE",addr:"Ruko Nagoya Hill Blok R4 No.D6-7, Lubuk Baja",hours:[["mt", "10:00–21:00"], ["fu", "10:00–22:00"]],type:T_SPA,tag:Q("Day spa with sauna, jacuzzi rooms, kids club","日间水疗，有桑拿、按摩浴缸房和儿童区","Day spa dengan sauna, jacuzzi, kids club","사우나·자쿠지 룸·키즈 클럽 데이 스파","サウナ、ジャグジー個室、キッズクラブ付きデイスパ")},
+{id:"eska-nagoya-hill",cat:"spa",name:"Eska Wellness Nagoya Hill",area:"nagoya",rating:"4.8",reviews:"4,391",status:"needs",checked:null,phone:"+62 811-7799-333",mapLink:"https://www.google.com/maps/search/?api=1&query=Eska%20Wellness%20Nagoya%20Hill%20Batam&query_place_id=ChIJe9NaC4aJ2TER8PHkujI4emY",addr:"Ruko Nagoya Hill Blok R4 No.F2-F3A, Lubuk Baja",hours:[["d", "10:00–22:00"]],type:T_WELL,tag:Q("Massage, facials, nails and hair spa","按摩、面部护理、美甲、头发护理","Pijat, facial, kuku, dan hair spa","마사지·페이셜·네일·헤어 스파","マッサージ、フェイシャル、ネイル、ヘアスパ")},
+{id:"eska-harbour-bay",cat:"spa",name:"Eska Wellness Harbour Bay",area:"harbour-bay",rating:"4.8",reviews:"1,718",status:"needs",checked:null,phone:"+62 811-7799-333",mapLink:"https://www.google.com/maps/search/?api=1&query=Eska%20Wellness%20Harbour%20Bay%20Batam&query_place_id=ChIJYzC_mQ-L2TERR52DbTq1v_M",addr:"Bayfront Shopping Centre #02-01, Harbour Bay, Sungai Jodoh",hours:[["d", "10:00–22:00"]],type:T_WELL,tag:Q("Massage, facials and nails near the ferry","渡轮码头附近，按摩、面部护理、美甲","Dekat feri: pijat, facial, kuku","페리 터미널 근처, 마사지·페이셜·네일","フェリー近く、マッサージ・フェイシャル・ネイル")},
+{id:"sorai-massage",cat:"spa",name:"Sorai Massage and Reflexology",area:"harbour-bay",rating:"4.9",reviews:"1,227",status:"needs",checked:null,phone:"+62 822-9989-3131",mapLink:"https://www.google.com/maps/search/?api=1&query=Sorai%20Massage%20and%20Reflexology%20Batam&query_place_id=ChIJC7NPMjGL2TERNdaWoeDXD_w",addr:"Blok C, Jl. Harbour Bay No.7 & 8, Sungai Jodoh, Batu Ampar",hours:[["st", "10:00–22:00"], ["fs", "10:00–23:00"]],type:T_MSG,tag:Q("Body and foot massage, busy on weekend nights","全身与足部按摩，周末晚上较忙","Pijat badan & kaki, ramai malam akhir pekan","전신·발 마사지, 주말 저녁 붐빔","全身と足のマッサージ、週末の夜は混雑")},
+{id:"namii-massage",cat:"spa",name:"Namii Massage & Reflexology",area:"harbour-bay",rating:"3.9",reviews:"81",status:"needs",checked:null,phone:"+62 822-8831-6122",mapLink:"https://www.google.com/maps/search/?api=1&query=Namii%20Massage%20%26%20Reflexology%20Batam&query_place_id=ChIJbzX-7SOK2TERmmfyKGI84qs",addr:"Jl. Harbour Bay, Sungai Jodoh, Batu Ampar",hours:[["d", "10:00–22:00"]],type:T_MSG,tag:Q("Foot reflexology and aromatherapy","足疗与芳香按摩","Refleksi kaki dan aromaterapi","발 반사요법·아로마 마사지","足つぼとアロママッサージ")},
+{id:"garden-family-spa",cat:"spa",name:"The Garden Family Spa Massage",area:"harbour-bay",rating:"4.7",reviews:"34",status:"needs",checked:null,mapLink:"https://www.google.com/maps/search/?api=1&query=The%20Garden%20Family%20Spa%20Massage%20Batam&query_place_id=ChIJqy0hwIaL2TERBD6CFD6X63g",addr:"Komplek Ruko Harbourbay Blok D No.8, Sungai Jodoh, Batu Ampar",hours:[["d", "10:00–22:00"]],type:T_SPA,tag:Q("Family rooms, welcomes young kids","有家庭房，欢迎带小孩","Ruang keluarga, ramah anak kecil","가족실, 어린이 동반 가능","ファミリールームあり、小さな子どもも歓迎")},
+{id:"reborn-signature",cat:"spa",name:"REBORN SIGNATURE Batam",area:"nagoya",rating:"4.8",reviews:"1,448",status:"needs",checked:null,phone:"+62 778 4888463",mapLink:"https://www.google.com/maps/search/?api=1&query=REBORN%20SIGNATURE%20Batam%20Batam&query_place_id=ChIJqaz-afCJ2TERtirQs6lfNVc",addr:"Ruko Penuin Center Blok RB No.5 & 6, Batu Selicin, Lubuk Baja",hours:[["ms", "10:00–23:00"], ["su", "09:00–23:00"]],type:T_MSG,tag:Q("Foot reflexology and Balinese-style massage","足疗与巴厘式按摩","Refleksi kaki dan pijat gaya Bali","발 반사요법·발리식 마사지","足つぼとバリ式マッサージ")},
+{id:"de-wave-penuin",cat:"spa",name:"De WAVE Family Massage & Reflexology",area:"nagoya",rating:"4.9",reviews:"279",status:"needs",checked:null,phone:"+62 822-5532-6899",mapLink:"https://www.google.com/maps/search/?api=1&query=De%20WAVE%20Family%20Massage%20%26%20Reflexology%20Batam&query_place_id=ChIJFxt_mTaJ2TERKkslDZSGby0",addr:"Ruko Penuin Centre Blok OD No.7, Batu Selicin, Lubuk Baja",hours:[["d", "10:00–22:00"]],type:T_MSG,tag:Q("Massage, reflexology and nail bar","按摩、足疗和美甲","Pijat, refleksi, dan nail bar","마사지·발 반사요법·네일","マッサージ、足つぼ、ネイル")},
+{id:"harmony-massage",cat:"spa",name:"Harmony Massage & Reflexology",area:"nagoya",rating:"4.9",reviews:"194",status:"needs",checked:null,phone:"+62 812-6668-0502",mapLink:"https://www.google.com/maps/search/?api=1&query=Harmony%20Massage%20%26%20Reflexology%20Batam&query_place_id=ChIJ0fYcTW2J2TEREzXtvjFOu08",addr:"Ruko Penuin Blok RB No.3, Batu Selicin, Lubuk Baja",hours:[["d", "10:00–22:30"]],type:T_MSG,tag:Q("Body and foot massage in Penuin","Penuin区的全身与足部按摩","Pijat badan dan kaki di Penuin","페누인 전신·발 마사지","プヌインの全身・足マッサージ")},
+{id:"my-indothai-penuin",cat:"spa",name:"My Indothai Spa & Massage",area:"nagoya",rating:"4.5",reviews:"500",status:"needs",checked:null,phone:"+62 778 423268",mapLink:"https://www.google.com/maps/search/?api=1&query=My%20Indothai%20Spa%20%26%20Massage%20Batam&query_place_id=ChIJW1uwan6J2TERuxBgEkha7Kg",addr:"Komp. Penuin Centre Blok K No.2-4, Batu Selicin, Lubuk Baja",hours:[["d", "09:30–22:00"]],type:T_SPA,tag:Q("Thai, traditional and aromatherapy massage","泰式、传统与芳香按摩","Pijat Thai, tradisional, aromaterapi","타이·전통·아로마 마사지","タイ式、伝統式、アロママッサージ")},
+{id:"nafia-massage",cat:"spa",name:"Nafia Massage",area:"bengkong",rating:"4.9",reviews:"63",status:"needs",checked:null,phone:"+62 822-7771-1985",mapLink:"https://www.google.com/maps/search/?api=1&query=Nafia%20Massage%20Batam&query_place_id=ChIJb_cocGyJ2TERT1Z0bK8houQ",addr:"Ruko Golden City Blok RA No.10, Tanjung Buntung, Bengkong",hours:[["d", "11:00–23:00"]],type:T_SPA,tag:Q("Balinese, Thai and hot stone, free parking","巴厘式、泰式、热石按摩，免费停车","Pijat Bali, Thai, batu panas, parkir gratis","발리·타이·핫스톤, 무료 주차","バリ式、タイ式、ホットストーン、無料駐車場")},
+{id:"my-indothai-garden",cat:"spa",name:"My Indothai Garden Avenue",area:"bengkong",rating:"4.9",reviews:"244",status:"needs",checked:null,phone:"+62 851-2277-7118",mapLink:"https://www.google.com/maps/search/?api=1&query=My%20Indothai%20Garden%20Avenue%20Batam&query_place_id=ChIJs-89PriN2TERQEG1bG4-P5M",addr:"Garden Avenue Square, Westwing 2 No.51, Sadai, Bengkong",hours:[["d", "09:00–21:00"]],type:T_SPA,tag:Q("Newer branch with free parking","较新的分店，免费停车","Cabang baru, parkir gratis","신규 지점, 무료 주차","新しい支店、無料駐車場")},
+{id:"kin-bali-massage",cat:"spa",name:"Kin Bali Massage Batam",area:"bengkong",rating:"4.9",reviews:"526",status:"needs",checked:null,phone:"+62 813-7118-655",mapLink:"https://www.google.com/maps/search/?api=1&query=Kin%20Bali%20Massage%20Batam%20Batam&query_place_id=ChIJGaN6WlKJ2TERaYaGyx4RNLA",addr:"Ruko Golden City Residence Blok RB No.27-28, Bengkong Laut",hours:[["d", "10:00–24:00"]],type:T_SPA,tag:Q("Traditional massage, open until midnight","传统按摩，营业到午夜","Pijat tradisional, buka sampai tengah malam","전통 마사지, 자정까지 영업","伝統マッサージ、深夜0時まで")},
+{id:"coffee-town-nagoya-hill",cat:"cafe",sub:"cafe",name:"Coffee Town Nagoya Hill Mall",area:"nagoya",rating:"4.8",reviews:"713",status:"needs",checked:null,phone:"+62 778 7493924",mapLink:"https://www.google.com/maps/search/?api=1&query=Coffee%20Town%20Nagoya%20Hill%20Mall%20Batam&query_place_id=ChIJncf6F4WJ2TER2PnvK_gPXF0",addr:"Nagoya Hill Superblock, 2nd floor, Jl. Teuku Umar, Lubuk Baja",hours:[["mt", "11:00–22:00"], ["fu", "10:00–22:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_CAFE,tag:Q("Mall café, known for Gula Melaka coffee","商场咖啡馆，椰糖咖啡受欢迎","Kafe di mal, kopi gula melaka","몰 안 카페, 굴라믈라카 커피","モール内カフェ、グラムラカ・コーヒーが人気")},
+{id:"pico-coffeeshop",cat:"cafe",sub:"cafe",name:"Pico Coffeeshop",area:"nagoya",rating:"4.6",reviews:"16",status:"needs",checked:null,phone:"+62 812-8402-2820",mapLink:"https://www.google.com/maps/search/?api=1&query=Pico%20Coffeeshop%20Batam&query_place_id=ChIJZVs2auWJ2TERKafSoL1ynyA",addr:"Blok G, Jl. Nagoya Thamrin No.1 & 2, Lubuk Baja",hours:[["d", "06:00–22:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_CAFE,tag:Q("Opens at 6 a.m., busy at breakfast","早上6点开门，早餐时段人多","Buka jam 6 pagi, ramai saat sarapan","오전 6시 오픈, 아침에 붐빔","朝6時開店、朝食時は混雑")},
+{id:"spice-cafe",cat:"cafe",sub:"cafe",name:"Spice Cafe",area:"nagoya",rating:"4.5",reviews:"299",status:"needs",checked:null,phone:"+62 811-7782-609",mapLink:"https://www.google.com/maps/search/?api=1&query=Spice%20Cafe%20Batam&query_place_id=ChIJKcVr3r2J2TERu4nNOE2XOOU",addr:"The Hills Batam Hotel, Jl. Teuku Umar No.1, Lubuk Baja",hours:[["d", "07:00–23:00"]],price:{k:"pp",v:"Rp 50k\u2013100k"},type:T_CAFE,tag:Q("All-day café in a hotel, meeting rooms","酒店内全天咖啡馆，有会议室","Kafe hotel sepanjang hari, ada ruang rapat","호텔 안 올데이 카페, 미팅룸 있음","ホテル内の終日カフェ、会議室あり")},
+{id:"magna-coffee",cat:"cafe",sub:"cafe",name:"Magna Coffee",area:"nagoya",rating:"4.4",reviews:"81",status:"needs",checked:null,mapLink:"https://www.google.com/maps/search/?api=1&query=Magna%20Coffee%20Batam&query_place_id=ChIJV0ZFjVeJ2TERDZzRdVH8sQc",addr:"Thamrin City, Jl. Imam Bonjol No.9 Tower A, Lubuk Baja",hours:[["d", "08:00–24:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_CAFE,tag:Q("Coffee and pastries, open until midnight","咖啡和糕点，营业到午夜","Kopi dan pastry, buka sampai tengah malam","커피·페이스트리, 자정까지","コーヒーとペストリー、深夜0時まで")},
+{id:"first-chapter",cat:"cafe",sub:"cafe",name:"First Chapter Coffeehouse",area:"nagoya",rating:"4.6",reviews:"221",status:"needs",checked:null,mapLink:"https://www.google.com/maps/search/?api=1&query=First%20Chapter%20Coffeehouse%20Batam&query_place_id=ChIJm8dZLmOJ2TERoz5ER5Bmilo",addr:"Komp. Lumbung Rezeki Blok A No.5, Jl. Sultan Abdul Rachman, Lubuk Baja",hours:[["d", "09:00–21:00"]],price:{k:"pp",v:"Rp 50k\u201375k"},type:T_CAFE,tag:Q("Coffee and brunch, can get noisy","咖啡和早午餐，有时较吵","Kopi dan brunch, kadang ramai","커피·브런치, 다소 시끄러울 수 있음","コーヒーとブランチ、にぎやかなことも")},
+{id:"oodla-coffee",cat:"cafe",sub:"cafe",name:"oodla coffee roastery",area:"nagoya",rating:"4.9",reviews:"107",status:"needs",checked:null,phone:"+62 898-1111-321",mapLink:"https://www.google.com/maps/search/?api=1&query=oodla%20coffee%20roastery%20Batam&query_place_id=ChIJm14MG2CL2TERF1gojmqFN8A",addr:"Ruko Komp. Nagoya Gateway Blok F No.1 & 2, Kampung Pelita, Lubuk Baja",hours:[["mt", "09:00–21:00"], ["fu", "09:00–22:00"]],price:{k:"pp",v:"Rp 50k\u201375k"},type:T_CAFE,tag:Q("Roastery, filter coffee and matcha","自家烘焙，手冲咖啡和抹茶","Roastery, kopi filter dan matcha","로스터리, 필터 커피·말차","焙煎所、フィルターコーヒーと抹茶")},
+{id:"lim-kok-tong",cat:"cafe",sub:"cafe",name:"Lim Kok Tong (Nagoya Hill)",area:"nagoya",rating:"4.5",reviews:"201",status:"needs",checked:null,phone:"+62 812-5234-1678",mapLink:"https://www.google.com/maps/search/?api=1&query=Lim%20Kok%20Tong%20%28Nagoya%20Hill%29%20Batam&query_place_id=ChIJycLNAQCJ2TERjH2ptFSnVHo",addr:"Jl. Nagoya Hill, Lubuk Baja",hours:[["d", "08:00–22:00"]],price:{k:"pp",v:"Rp 50k\u201375k"},type:T_KOPI,tag:Q("Medan-style coffee house brand","棉兰风格的老字号咖啡店","Kedai kopi gaya Medan","메단식 커피 전문점","メダン式の老舗コーヒー店")},
+{id:"biscotti-cakery",cat:"cafe",sub:"bakery",name:"Biscotti Cakery & Coffee",area:"nagoya",rating:"4.4",reviews:"619",status:"needs",checked:null,phone:"+62 811-981-995",mapLink:"https://www.google.com/maps/search/?api=1&query=Biscotti%20Cakery%20%26%20Coffee%20Batam&query_place_id=ChIJU-Rs3SmK2TERL2t3aXVPyjA",addr:"Hans Inn Hotel, Komplek Nagoya Newtown, Jl. Imam Bonjol, Lubuk Baja",hours:[["d", "08:00–23:00"]],price:{k:"pp",v:"Rp 50k\u201375k"},type:T_BAKE,tag:Q("Cakes, macarons and coffee in a hotel","酒店内的蛋糕、马卡龙和咖啡","Kue, makaron, dan kopi di hotel","호텔 안 케이크·마카롱·커피","ホテル内のケーキ、マカロン、コーヒー")},
+{id:"melt-me",cat:"cafe",sub:"bakery",name:"Melt Me Dessert & Coffee Space",area:"harbour-bay",rating:"4.7",reviews:"801",status:"needs",checked:null,phone:"+62 822-2726-6228",mapLink:"https://www.google.com/maps/search/?api=1&query=Melt%20Me%20Dessert%20%26%20Coffee%20Space%20Batam&query_place_id=ChIJJ03CWACL2TER1a7KjIYnW0g",addr:"Citywalk, Jl. Harbour Bay No.8-10, Sungai Jodoh, Batu Ampar",hours:[["d", "10:00–23:00"]],price:{k:"pp",v:"Rp 50k\u2013100k"},type:T_DESS,tag:Q("Cheesecake and matcha, near the ferry","芝士蛋糕和抹茶，靠近码头","Cheesecake dan matcha, dekat feri","치즈케이크·말차, 페리 근처","チーズケーキと抹茶、フェリー近く")},
+{id:"morning-bakery-hb",cat:"cafe",sub:"bakery",name:"Morning Bakery (Harbour Bay)",area:"harbour-bay",rating:"4.3",reviews:"2,026",status:"needs",checked:null,phone:"+62 778 7415006",mapLink:"https://www.google.com/maps/search/?api=1&query=Morning%20Bakery%20%28Harbour%20Bay%29%20Batam&query_place_id=ChIJPcRVfySK2TERWgYx2Kf9gu8",addr:"Jl. Harbour Bay, Jl. Duyung, Sungai Jodoh, Batu Ampar",hours:[["d", "06:00–21:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_BAKE,tag:Q("Local breakfast before the ferry","坐渡轮前吃本地早餐","Sarapan lokal sebelum naik feri","페리 타기 전 현지식 아침","フェリー前のローカル朝食")},
+{id:"shelter-coffee-hb",cat:"cafe",sub:"cafe",name:"Shelter Coffee Harbourbay",area:"harbour-bay",rating:"4.8",reviews:"53",status:"needs",checked:null,phone:"+62 811-4470-700",mapLink:"https://www.google.com/maps/search/?api=1&query=Shelter%20Coffee%20Harbourbay%20Batam&query_place_id=ChIJFQAj0umL2TERa-TvvFC4_KQ",addr:"Bayfront Mall, Jl. Harbour Bay, 1st floor unit 35, Sungai Jodoh",hours:[["d", "07:00–19:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_CAFE,tag:Q("Quiet café in Bayfront Mall","Bayfront商场里的安静咖啡馆","Kafe tenang di Bayfront Mall","베이프런트 몰 안 조용한 카페","ベイフロントモール内の静かなカフェ")},
+{id:"kopi-harbour-bay",cat:"cafe",sub:"cafe",name:"Kopi Harbour Bay",area:"harbour-bay",rating:"4.5",reviews:"35",status:"needs",checked:null,mapLink:"https://www.google.com/maps/search/?api=1&query=Kopi%20Harbour%20Bay%20Batam&query_place_id=ChIJSd8W9COK2TERlQH6_SX_jJ0",addr:"Harbour Bay, Sungai Jodoh, Batu Ampar",hours:[["d", "06:30–20:00"]],price:{k:"pp",v:"Rp 25k\u2013150k"},type:T_CAFE,tag:Q("Early coffee and quick bites","早上营业的咖啡和简餐","Kopi pagi dan makanan ringan","이른 아침 커피·간단한 식사","朝早くからのコーヒーと軽食")},
+{id:"de-patros",cat:"cafe",sub:"cafe",also:"pub",name:"Dé Patros Café",area:"harbour-bay",rating:"4.3",reviews:"1,060",status:"needs",checked:null,phone:"+62 778 7415086",mapLink:"https://www.google.com/maps/search/?api=1&query=D%C3%A9%20Patros%20Caf%C3%A9%20Batam&query_place_id=ChIJ83k92SKK2TERBIn3tUm-95M",addr:"The Promenade, Jl. Harbour Bay No.81, Sungai Jodoh, Batu Ampar",hours:[["d", "12:00–01:00"]],price:{k:"pp",v:"Rp 50k\u2013175k"},type:T_BEACH,tag:Q("Waterfront sunset view, live music","海边看日落，有现场音乐","Tepi laut, sunset, musik live","바닷가 노을, 라이브 음악","海辺の夕日、生演奏")},
+{id:"fore-coffee-bengkong",cat:"cafe",sub:"cafe",name:"Fore Coffee (Bengkong)",area:"bengkong",rating:"4.1",reviews:"56",status:"needs",checked:null,phone:"+62 812-1111-8456",mapLink:"https://www.google.com/maps/search/?api=1&query=Fore%20Coffee%20%28Bengkong%29%20Batam&query_place_id=ChIJAxetnROJ2TERAP2yYkyC6hs",addr:"Komplek Jl. Golden Prawn, Tanjung Buntung, Bengkong",hours:[["mt", "08:00–22:00"], ["fu", "08:00–23:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_CAFE,tag:Q("Chain coffee shop with fast Wi-Fi","连锁咖啡店，网速快","Kopi jaringan, Wi-Fi cepat","체인 카페, 와이파이 빠름","チェーンのカフェ、Wi-Fiが速い")},
+{id:"nooki-kopitiam",cat:"cafe",sub:"cafe",name:"NOOKI Kopitiam",area:"bengkong",rating:"5.0",reviews:"53",status:"needs",checked:null,phone:"+62 838-8939-988",mapLink:"https://www.google.com/maps/search/?api=1&query=NOOKI%20Kopitiam%20Batam&query_place_id=ChIJq-vpBK6J2TERrQHnq7tlzDw",addr:"Ruko Batam Mas Blok B No.12, Sadai, Bengkong",hours:[["d", "07:00–14:00"]],price:{k:"pp",v:"Rp 25k\u201350k"},type:T_KOPI,tag:Q("Breakfast and lunch only, until 2 p.m.","只做早餐和午餐，营业到下午2点","Sarapan & makan siang, sampai jam 2","아침·점심만, 오후 2시까지","朝食とランチのみ、14時まで")},
+{id:"tree-house-cafe",cat:"cafe",sub:"cafe",also:"pub",name:"Tree House Cafe and Resto",area:"bengkong",rating:"4.8",reviews:"1,425",status:"needs",checked:null,phone:"+62 811-7005-5513",mapLink:"https://www.google.com/maps/search/?api=1&query=Tree%20House%20Cafe%20and%20Resto%20Batam&query_place_id=ChIJe0wY2_6J2TER_HGwkvKEQ1M",addr:"Pantai Kampung Indonesia, Kawasan Wisata Ocarina, Sadai, Bengkong",hours:[["mf", "09:00–01:00"], ["sa", "09:00–02:00"], ["su", "08:00–02:00"]],price:{k:"pp",v:"Rp 25k\u2013175k"},type:T_BEACH,tag:Q("Sea-view tree houses, entry fee partly redeemable","海景树屋，部分入场费可抵消费","Rumah pohon tepi laut, tiket bisa jadi voucher","바다 전망 트리하우스, 입장료 일부 음식값 차감","海の見えるツリーハウス、入場料の一部は飲食に充当")},
+{id:"next-level-koffie",cat:"cafe",sub:"cafe",also:"pub",name:"Next Level Koffie & Beachfront Bar",area:"bengkong",rating:"4.3",reviews:"1,288",status:"needs",checked:null,phone:"+62 811-3238-168",mapLink:"https://www.google.com/maps/search/?api=1&query=Next%20Level%20Koffie%20%26%20Beachfront%20Bar%20Batam&query_place_id=ChIJA6uXuj-J2TERoon9chT7DRM",addr:"Gold Coast Batam, Bengkong",hours:[["mf", "09:00–24:00"], ["ss", "09:00–01:00"]],price:{k:"pp",v:"Rp 50k\u2013200k"},type:T_BEACH,tag:Q("Beachfront, live music, kids' menu","海边，现场音乐，有儿童餐","Tepi pantai, musik live, menu anak","해변, 라이브 음악, 키즈 메뉴","ビーチ沿い、生演奏、キッズメニュー")},
+{id:"poba-bar",cat:"cafe",sub:"pub",name:"PoBA Bar",area:"harbour-bay",rating:"4.9",reviews:"642",status:"needs",checked:null,phone:"+62 811-7002-8898",mapLink:"https://www.google.com/maps/search/?api=1&query=PoBA%20Bar%20Batam&query_place_id=ChIJnZ_ZEKeL2TERRPDA0RUzMCk",addr:"Downtown Harbour Bay, Kelong 1",hours:[["d", "16:00–02:00"]],type:T_BAR,tag:Q("Draft beer and grilled skewers","生啤和烤串","Bir draft dan sate panggang","생맥주·꼬치구이","生ビールと串焼き")},
+{id:"cock-and-bull",cat:"cafe",sub:"pub",name:"Cock & Bull Bar and Restaurant",area:"nagoya",rating:"4.4",reviews:"159",status:"needs",checked:null,mapLink:"https://www.google.com/maps/search/?api=1&query=Cock%20%26%20Bull%20Bar%20and%20Restaurant%20Batam&query_place_id=ChIJycyYFoiJ2TERuStdihfH8DM",addr:"Jl. Imam Bonjol No.21, Sungai Jodoh, Batu Ampar",hours:[["d", "11:00–01:00"]],type:T_PUB,tag:Q("Sports on TV, beer and cocktails","可看体育转播，啤酒和鸡尾酒","Nonton olahraga, bir dan koktail","스포츠 중계, 맥주·칵테일","スポーツ観戦、ビールとカクテル")},
+{id:"the-last-pub",cat:"cafe",sub:"pub",name:"The Last Pub & Restaurant",area:"nagoya",rating:"4.2",reviews:"139",status:"needs",checked:null,phone:"+62 778 455359",mapLink:"https://www.google.com/maps/search/?api=1&query=The%20Last%20Pub%20%26%20Restaurant%20Batam&query_place_id=ChIJeXCGPoiJ2TERAbt0TsPD7gY",addr:"Komplek New Holiday, Jl. Imam Bonjol Blok B1-2, Sungai Jodoh, Batu Ampar",hours:[["st", "11:00–02:00"], ["f", "11:00–04:00"], ["sa", "11:00–03:00"]],price:{k:"pp",v:"Rp 75k\u2013100k"},type:T_PUB,tag:Q("Beer, pizza and a pool table","啤酒、披萨和台球桌","Bir, pizza, dan meja biliar","맥주·피자·당구대","ビール、ピザ、ビリヤード台")},
+{id:"altitude-rooftop",cat:"cafe",sub:"rooftop",also:"pub",name:"Altitude Rooftop Bar & Lounge",area:"harbour-bay",rating:"4.4",reviews:"297",status:"needs",checked:null,phone:"+62 812-7534-2162",mapLink:"https://www.google.com/maps/search/?api=1&query=Altitude%20Rooftop%20Bar%20%26%20Lounge%20Batam&query_place_id=ChIJrfElwCuL2TERfUe0IrKpV6w",addr:"Batam Marriott Hotel Harbour Bay, rooftop level, Jl. Duyung",hours:[["mf", "17:00–23:00"], ["ss", "17:00–24:00"]],price:{k:"fr",v:"Rp 250k"},type:T_ROOF,tag:Q("Hotel rooftop with island views, booking needed","酒店屋顶看岛景，需预约","Rooftop hotel, pemandangan pulau, perlu reservasi","호텔 루프탑 섬 전망, 예약 필요","ホテル屋上から島の眺め、予約が必要")}];
+
+/* Short features for the small cards, where the full one would not fit in two lines on a phone. The shop's page shows the full one. */
+const SHORT={"aaram-aston":{"en":"Balinese, Swedish and couple packages","id":"Pijat Bali, Swedia & paket pasangan","ja":"バリ式マッサージ、カップルパッケージ"},
+"hose-laundry":{"en":"Free pickup in Nagoya, bedcovers too","id":"Antar jemput gratis di Nagoya","ja":"ナゴヤ地区は集配無料、布団も可","ko":"나고야 무료 픽업·배달, 이불도 가능"},
+"laundry-qta":{"en":"Shophouse south of Pelita","id":"Ruko di selatan Pelita","ja":"プリタ南側のショップハウス"},
+"shiny-express":{"en":"Free pickup and delivery"},
+"360-laundry-penuin":{"id":"Antar jemput cuci setrika"},
+"renuin-restaurant":{"en":"Spacious, seats families and groups","id":"Luas, untuk keluarga dan rombongan"},
+"wey-wey-seafood":{"id":"Restoran besar, pemandangan laut"},
+"nagoya-thamrin-kopitiam":{"en":"Local breakfast and late-night spot","id":"Sarapan warga lokal, banyak kios"},
+"bhinneka-resto":{"en":"Traditional interior, outdoor seats","zh":"传统印尼风格装潢，有户外座位","id":"Interior tradisional, kursi outdoor","ja":"伝統的な内装、屋外席あり"},
+"pagi-sore-batam":{"en":"From Jakarta, opened June 2026","zh":"来自雅加达，2026年6月开业","id":"Dari Jakarta, buka sejak Juni 2026","ko":"자카르타 나시파당, 2026년 6월 오픈","ja":"ジャカルタ発、2026年6月開店"},
+"duck-kitchen":{"en":"Casual Chinese at Nagoya Hill","id":"Restoran Cina kasual di Nagoya Hill","ja":"ナゴヤヒルの家族向け中華","ko":"가족용 캐주얼 중식"},
+"huan-xi-huo-guo":{"en":"Hotpot open until 3 a.m.","id":"Buka sampai jam 3 pagi","ja":"深夜3時まで、週末夜は待ちあり"},
+"eden-restaurant":{"id":"Sebaiknya reservasi untuk makan malam","ja":"静かで洗練された空間"},
+"dimsum-mama-tjoe":{"id":"Samping Nagoya Foodcourt, ruang VIP"},
+"yi-jia-qin-family":{"en":"A local favourite, good for gatherings","id":"Favorit warga lokal untuk kumpul"},
+"si-fang-yuan-dimsum":{"en":"HK-style decor, weekend queues","id":"Gaya Hong Kong, antre akhir pekan"},
+"haidilao-hot-pot":{"en":"20% off from 22:00 to 05:00","zh":"巴淡岛首家，22:00–05:00 八折","id":"Diskon 20% pukul 22.00–05.00","ko":"바탐 1호점, 22:00–05:00 20% 할인","ja":"バタム1号店、22時〜5時は20%オフ"},
+"arch-alley":{"id":"Musik live, hanya terima kartu"},
+"wang-wang-dimsum":{"en":"Lively, weekend evening queues","zh":"大厅热闹，周末晚上要排队","id":"Ramai, antre malam akhir pekan","ja":"にぎやかな店、週末の夜は待ちあり","ko":"활기찬 홀, 주말 저녁 웨이팅"},
+"shu-guo-yin-xiang":{"en":"Chengdu-style hotpot, best to book"},
+"tanyu-palace":{"en":"Live music on weekend evenings","id":"Musik live malam akhir pekan","ja":"週末の夜は生演奏、子ども連れOK"},
+"aroma-signature":{"id":"Ruang modern dan nyaman"},
+"laundry-maja":{"ja":"スピード仕上げ"},
+"sei-enam-seafood":{"id":"Ruang ber-AC dan kursi outdoor"},
+"port-house":{"id":"Kursi outdoor di tepi air"},
+"garden-bay":{"id":"Ruang wine, live band"}};
+const WA={
+spa:{id:"Halo {name}, saya menemukan Anda lewat Bahati (catatan harga Batam). Saya mau reservasi {treatment} selama {durasi} menit untuk {jumlah} orang, tanggal {tanggal}, jam {jam}. Mohon info ketersediaan dan harga. Kode: {code}. Terima kasih.",
+ en:"Hello {name}, I found you through Bahati (Batam price notes). I'd like to book {treatment} for {durasi} minutes for a party of {jumlah} on {tanggal} at {jam}. Please let me know availability and price. Code: {code}. Thank you.",
+ zh:"您好 {name}，我是在 Bahati（巴淡岛价格笔记）上看到你们的。我想预约 {treatment} {durasi} 分钟，{jumlah} 人，日期 {tanggal}，时间 {jam}。请告诉我是否有空位和价格。编号：{code}。谢谢。"},
+laundry:{id:"Halo {name}, saya menemukan Anda lewat Bahati. Saya mau tanya layanan cuci (antar jemput). Lokasi saya di {lokasi}. Berat cucian saya {kg} kg. Layanan: {jenis}. Kode: {code}. Terima kasih.",
+ en:"Hello {name}, I found you through Bahati. I'd like to ask about laundry (pickup & delivery). My location: {lokasi}. I have {kg} kg of laundry. Service: {jenis}. Code: {code}. Thank you.",
+ zh:"您好 {name}，我是在 Bahati 上看到你们的。想咨询洗衣上门取送服务。我在 {lokasi}，有 {kg} 公斤衣物。服务：{jenis}。编号：{code}。谢谢。"},
+seafood:{id:"Halo {name}, saya menemukan Anda lewat Bahati. Saya mau tanya harga seafood hari ini dan reservasi meja untuk {jumlah} orang, tanggal {tanggal}, jam {jam}. Kode: {code}. Terima kasih.",
+ en:"Hello {name}, I found you through Bahati. I'd like to ask today's seafood prices and book a table for {jumlah} on {tanggal} at {jam}. Code: {code}. Thank you.",
+ zh:"您好 {name}，我是在 Bahati 上看到你们的。想问今天的海鲜价格，并预订 {jumlah} 人的座位，日期 {tanggal}，时间 {jam}。编号：{code}。谢谢。"}};
+const KO={
+"60 min":"60분","90 min":"90분","Price":"가격","Couple":"커플","1 person":"1인","Couple, 90 min":"커플, 90분","Couple package":"커플 패키지",
+"Hotel spa · Balinese, Swedish and couple packages":"호텔 스파 · 발리식, 스웨디시, 커플 패키지",
+"Treatments":"마사지 메뉴","Packages · 90 min":"패키지 · 90분",
+"Traditional Balinese Massage":"전통 발리 마사지","Lomi Lomi Massage":"로미로미 마사지","Aromatherapy Stress Relieve":"아로마 릴랙스 마사지","Gentlemen Deep Tissue":"남성 딥티슈 마사지","Swedish Massage":"스웨디시 마사지","Tired Foot":"발 마사지","Head to Back":"머리·등 마사지","Four Hands Massage":"포핸드 마사지",
+"Asmaradhana Healing":"아스마라다나 힐링","Dream Date Wellness Journey":"드림 데이트 커플 코스",
+"Ask whether tax and service charge are included when you book.":"예약할 때 세금과 봉사료가 포함된 가격인지 물어보세요.",
+"Laundry with pickup and delivery":"세탁 · 수거와 배달","Pickup and delivery · minimum charge":"수거·배달 최소 요금","Regular · 48 h":"일반 · 48시간","Express · 3–5 h":"급행 · 3~5시간","Regular, 48 h":"일반 (48시간)","Express, 3–5 h":"급행 (3~5시간)",
+"Nagoya · Jodoh · Baloi":"나고야 · 조도 · 발로이","Batam Centre · Bengkong":"바탐 센터 · 벵콩",
+"Pickup is for wash and iron only, minimum 3 kg.":"수거는 세탁과 다림질을 함께 맡길 때만 되고, 3kg부터 받아요.",
+"Pay by bank transfer before delivery.":"배달받기 전에 계좌이체로 결제해야 해요.",
+"Complaints only within 48 hours of the shop's WhatsApp “laundry done” message, with an unedited video of opening the package.":"문제가 있으면 WhatsApp으로 세탁 완료 메시지를 받은 뒤 48시간 안에 가게에 알려야 해요. 포장을 여는 과정을 편집 없이 찍은 영상도 필요해요.",
+"Laundry not collected for over a month may be thrown away or donated.":"한 달 넘게 찾아가지 않은 세탁물은 처분되거나 기부될 수 있어요.",
+"Seafood restaurant":"해산물 식당",
+"Spa & massage":"스파·마사지","Laundry":"세탁","Seafood":"해산물","Restaurant":"레스토랑",
+"from":"최저","Show price for":"가격 조건","Ask prices":"가격 문의","Ask prices on WhatsApp":"WhatsApp으로 가격 문의","No price for this option yet":"이 조건의 가격은 아직 없어요",
+"Treatment":"마사지 종류","Minutes":"시간(분)","People":"인원","Date":"날짜","Time":"시각","Your location":"계신 곳","Weight (kg)":"무게(kg)","Service":"서비스",
+"Sample QR. Scanning it opens nothing yet.":"견본 QR이에요. 아직 찍어도 열리지 않아요.",
+"Fill in every box to complete the message.":"빈칸을 모두 채우면 메시지가 완성돼요."};
+T.ko={tag:"바탐 현지 가격",h1:"바탐 가격, 사람이 직접 확인합니다.",sub:"스파, 세탁, 해산물 가격표를 한곳에 모았습니다. 가격마다 마지막으로 확인한 날짜를 적었습니다.",
+need:"업종",fresh:"가격은 이렇게 관리합니다",onsite:"현장 확인",shop:"가게가 수정",needs:"확인 필요",
+dOnsite:"직접 가게에 가서 가격표를 봤습니다.",dShop:"가게에서 가격을 직접 고쳤습니다.",dNeeds:"확인한 지 30일이 넘었거나 아직 가격표가 없습니다. 가기 전에 가게에 물어보세요.",
+rule:"마지막 확인일부터 30일이 지나면 ‘확인 필요’로 자동으로 바뀝니다.",
+oT:"바탐에서 가게를 하시나요?",oB:"영어, 한국어, 중국어, 인도네시아어 가격표를 무료로 만들어 드립니다. 계산대에 놓을 QR 카드도 함께 드립니다.",oBtn:"무료 가격표 신청",
+last:"마지막 확인",notYet:"아직 확인 전",wa:"WhatsApp 문의",qr:"매장용 QR 가격표",rep:"잘못된 정보 알리기",notes:"알아두세요",home:"홈",
+shops:n=>n+"곳",tbc:"가격표 준비 중",fixed:"정가 메뉴",market:"시가 해산물",mNote:"가격이 매일 바뀝니다. 100g 또는 kg 단위로, 확인한 날짜와 함께 적습니다.",
+empty:"아직 가격이 없습니다. 확인한 뒤 올리겠습니다.",unitH:"단위",dateH:"확인일",item:"항목",areaTbc:"지역 확인 중",
+catTitle:c=>"바탐 "+c+" 가격",sample:"초안용 예시 자료입니다. 가게 이름과 가격은 조사 메모에서 가져왔고, 확인 상태는 예시입니다.",
+mTitle:"가게에 보낼 메시지",mShop:"가게가 받는 내용 (인도네시아어)",mYou:"한국어로 보면",copy:"메시지 복사",copied:"복사했습니다",
+mDraft:"초안이라 WhatsApp은 아직 열리지 않습니다. 이 브라우저에서 누른 횟수:",open:"WhatsApp 열기",
+rT:"무엇이 달라졌나요?",rB:["가격이 바뀌었어요","가게가 문을 닫았어요","전화번호나 영업시간이 달라요"],rDone:"고맙습니다. 기록했습니다. (초안이라 실제로 전송되지는 않습니다)",
+qrH:"가게마다 QR이 하나씩 있습니다. 찍으면 가게 페이지가 열리고 네 가지 언어로 볼 수 있습니다. 이 미리보기에서는 인쇄할 수 없습니다.",
+ownT:"가게용 무료 가격표",ownB:"실제 사이트에서는 이 버튼을 누르면 Bahati 팀과의 WhatsApp 대화가 열립니다. 초안에서는 아무것도 전송되지 않습니다.",close:"닫기",
+foot:"Bahati · 바탐 현지 가격 안내 (가칭) · 초안",price:"가격"};
+WA.spa.ko="안녕하세요, {name}. Bahati(바탐 가격 메모)를 보고 연락드립니다. {tanggal} {jam}에 {jumlah}명, {treatment} {durasi}분 예약하고 싶습니다. 가능한지와 가격을 알려 주세요. 코드: {code}. 감사합니다.";
+WA.laundry.ko="안녕하세요, {name}. Bahati를 보고 연락드립니다. 세탁물 수거와 배달을 문의합니다. 제가 있는 곳은 {lokasi}이고, 세탁물은 {kg}kg입니다. 원하는 서비스: {jenis}. 코드: {code}. 감사합니다.";
+WA.seafood.ko="안녕하세요, {name}. Bahati를 보고 연락드립니다. 오늘 해산물 가격이 궁금하고, {tanggal} {jam}에 {jumlah}명 자리를 예약하고 싶습니다. 코드: {code}. 감사합니다.";
+/* Give every {en, zh, id} text its Korean. */
+const addKo=o=>{if(!o||typeof o!=="object")return;if(typeof o.en==="string"&&typeof o.id==="string"&&!o.ko&&KO[o.en])o.ko=KO[o.en];for(const k in o)addKo(o[k])};
+[CATS,STORES,M60,M90].forEach(addKo);
+/* Wording after the GPT design review: no claim the data does not support, plain words, one name for each thing. */
+Object.assign(T.en,{h1:"Batam prices at a glance.",sub:"Compare spa, laundry and seafood prices in one place. Checked prices show how and when we checked them.",fresh:"How we check prices",shop:"Updated by the shop",oBtn:"Get a free price list",
+ rule:"A price that goes 30 days without a check changes to “Needs checking” automatically.",noPrice:"Price not checked yet",photo:" Photos are AI-generated, not the shops' own."});
+Object.assign(T.zh,{h1:"巴淡岛当地价格，一目了然。",sub:"按摩、洗衣、海鲜价格一处比较。已核实的价格会注明核实方式和日期。",fresh:"价格核实与更新方式",shop:"商家更新",dShop:"商家自行更新了价格。",
+ rule:"超过30天未核实的价格会自动变成“待核实”。",noPrice:"价格待核实",photo:"图片由 AI 生成，并非店家实拍。"});
+Object.assign(T.id,{h1:"Cek harga di Batam dengan mudah.",sub:"Bandingkan harga spa, laundry, dan seafood di satu tempat. Harga yang sudah dicek disertai cara dan tanggal pengecekannya.",fresh:"Cara kami mengecek harga",shop:"Diperbarui oleh toko",
+ rule:"Harga yang tidak dicek selama 30 hari otomatis berubah menjadi “Perlu dicek”.",noPrice:"Harga belum dicek",photo:" Foto dibuat dengan AI, bukan foto toko."});
+Object.assign(T.ko,{h1:"바탐 현지 가격을 한눈에.",sub:"스파, 세탁, 해산물 가격을 한곳에서 비교하세요. 확인한 가격에는 확인 방법과 날짜를 함께 표시합니다.",fresh:"가격 확인 기준",shop:"업체 직접 수정",
+ dOnsite:"현장을 방문해 가격표를 확인했습니다.",dShop:"업체에서 직접 등록하거나 수정한 가격입니다.",dNeeds:"확인한 지 30일이 넘었거나 아직 가격표가 없습니다. 방문 전 업체에 문의해 주세요.",
+ rule:"30일 동안 다시 확인하지 않은 가격은 ‘확인 필요’로 자동으로 바뀝니다.",noPrice:"가격 확인 전",
+ oT:"바탐에서 매장을 운영하시나요?",oBtn:"무료 가격표 신청하기",notes:"이용 안내",rep:"정보 수정 요청",
+ sample:"초안용 예시 자료입니다. 업체 이름과 가격은 조사 메모에서 가져왔고, 확인 상태는 예시입니다.",photo:" 분류 사진은 AI로 만들었고, 가게 사진은 Unsplash의 무료 예시 사진이에요. 모두 실제 가게 사진이 아니에요.",
+ mTitle:"업체에 보낼 메시지",mShop:"업체가 받는 내용 (인도네시아어)",rB:["가격이 바뀌었어요","폐업했어요","전화번호나 영업시간이 달라요"],
+ qrH:"업체마다 QR이 하나씩 있습니다. 찍으면 업체 페이지가 열리고 네 가지 언어로 볼 수 있습니다. 이 미리보기에서는 인쇄할 수 없습니다.",ownT:"업체용 무료 가격표"});
+/* v6: one person's price notes, shared. "I", plain words, no company voice, no promise of live or daily prices. */
+Object.assign(T.en,{h1:"My Batam Notes",sub:"A price list I made for myself and wanted to share.",need:"Kind of shop",fresh:"How I note prices",
+ onsite:"Seen in person",shop:"Updated by the shop",needs:"Needs checking",
+ dOnsite:"I went to the shop and saw the price list.",dShop:"The shop updated the prices shown here.",dNeeds:"My last check was over 30 days ago, or I don't have a price list yet. Ask the shop before you go.",
+ rule:"More than 30 days after my last check, a price changes to “Needs checking”.",
+ oT:"Is your shop in Batam?",oB:"If you'd like, I can put together a price list in English, Japanese, Korean, Chinese and Indonesian, and a QR card for your counter. I don't charge for this.",oBtn:"Ask for a price list",ownT:"A price list for your shop",
+ ownB:"On the real site, this button opens a WhatsApp chat with me. In this draft, nothing is sent.",
+ last:"Last checked",notYet:"Not checked yet",noPrice:"No price noted yet",notes:"Good to know",rep:"Something wrong? Tell me",qr:"QR price list",
+ mNote:"These prices change often, so I'll note the unit and the date I checked.",empty:"Nothing here yet. I'll add prices once I've checked them.",
+ sample:"This is a draft. Shop names and prices come from my notes, and the check labels are only examples.",photo:" The category pictures are AI-generated, and the shop photos are free example photos from Unsplash. None of them show the actual shops.",
+ mDraft:"This is a draft, so WhatsApp doesn't open yet. Times tapped in this browser:",rT:"What's different?",rDone:"Thank you. This is a draft, so nothing was sent.",
+ qrH:"On the real site, each shop has its own QR that opens its page in five languages. This one is a sample, so it doesn't open or print.",foot:"Bahati · My Batam Notes · Draft"});
+Object.assign(T.zh,{h1:"我的巴淡岛笔记",sub:"这是我给自己做的价目表，也想分享给大家。",need:"店铺类型",fresh:"我怎么记录价格",
+ onsite:"到店看过",shop:"店家更新",needs:"待核实",
+ dOnsite:"我到店里看过价目表。",dShop:"这里的价格是店家自己更新的。",dNeeds:"距上次核实已超过30天，或者我还没有价目表。去之前请先问问店家。",
+ rule:"距上次核实超过30天的价格，会变成“待核实”。",
+ oT:"你在巴淡岛开店吗？",oB:"如果你需要，我可以帮你做一份英、日、韩、中、印尼五种语言的价目表，再做一张放在柜台上的二维码卡。我不收费。",oBtn:"想要一份价目表",ownT:"给你的店做一份价目表",
+ ownB:"在正式网站上，点一下这个按钮，就能在 WhatsApp 上和我聊天。草稿里不会发送任何内容。",
+ last:"上次核实",notYet:"还没核实",noPrice:"还没记下价格",notes:"小提醒",rep:"信息不对？告诉我",qr:"二维码价目表",
+ mNote:"这类价格经常变动，我会注明单位和核实日期。",empty:"这里还没有价格，核实后我会补上。",
+ sample:"这是草稿。店名和价格来自我的笔记，核实状态只是示例。",photo:"分类图片由 AI 生成，店铺照片是来自 Unsplash 的免费示例图片，都不是店铺的真实照片。",
+ mDraft:"这是草稿，暂时不会打开 WhatsApp。本浏览器的点击次数：",rT:"哪里不对？",rB:["价格变了","店关了","电话或营业时间不对"],rDone:"谢谢。这是草稿，内容没有发送。",
+ qrH:"正式网站上，每家店都有自己的二维码，扫码后可以用五种语言查看店铺页面。这里是示例，暂时打不开，也不能打印。",foot:"Bahati · 我的巴淡岛笔记 · 草稿"});
+Object.assign(T.id,{h1:"Catatan Batam Saya",sub:"Daftar harga ini saya buat untuk diri sendiri, dan ingin saya bagikan.",need:"Jenis tempat",fresh:"Cara saya mencatat harga",
+ onsite:"Dicek langsung",shop:"Diperbarui toko",needs:"Perlu dicek",
+ dOnsite:"Saya datang ke tempatnya dan melihat daftar harganya.",dShop:"Harga di sini diperbarui langsung oleh pihak toko.",dNeeds:"Terakhir saya cek lebih dari 30 hari lalu, atau saya belum punya daftar harganya. Tanya dulu sebelum datang.",
+ rule:"Jika sudah lebih dari 30 hari sejak terakhir saya cek, status harga berubah menjadi “Perlu dicek”.",
+ oT:"Punya usaha di Batam?",oB:"Kalau mau, saya bisa bantu membuat daftar harga dalam bahasa Inggris, Jepang, Korea, Mandarin, dan Indonesia, sekaligus kartu QR untuk meja kasir. Saya tidak memungut biaya.",oBtn:"Minta daftar harga",ownT:"Daftar harga untuk tempat Anda",
+ ownB:"Di situs versi lengkap, tombol ini membuka chat WhatsApp dengan saya. Di draf ini tidak ada yang dikirim.",
+ last:"Terakhir dicek",notYet:"Belum dicek",noPrice:"Harga belum dicatat",notes:"Perlu diketahui",rep:"Ada yang salah? Kabari saya",qr:"Daftar harga QR",
+ mNote:"Harga ini sering berubah, jadi saya akan mencatat satuan dan tanggal pengecekannya.",empty:"Belum ada harga. Saya tambahkan setelah saya cek.",
+ sample:"Ini masih draf. Nama tempat dan harga berasal dari catatan saya, dan status pengecekannya hanya contoh.",photo:" Gambar kategori dibuat dengan AI, dan foto tempat adalah foto contoh gratis dari Unsplash. Tidak ada yang menunjukkan tempat aslinya.",
+ mDraft:"Ini masih draf, jadi WhatsApp belum bisa dibuka. Jumlah klik di browser ini:",rT:"Apa yang berbeda?",rB:["Harganya berubah","Tempatnya sudah tutup","Nomor telepon atau jam bukanya salah"],rDone:"Terima kasih. Ini masih draf, jadi tidak ada yang dikirim.",
+ qrH:"Di situs versi lengkap, setiap tempat punya kode QR sendiri untuk melihat halamannya dalam lima bahasa. Ini hanya contoh, jadi belum bisa dibuka atau dicetak.",foot:"Bahati · Catatan Batam Saya · Draf"});
+Object.assign(T.ko,{h1:"나의 바탐 메모",sub:"제가 보려고 만든 가격표를 함께 나눠요.",need:"가게 종류",fresh:"가격은 이렇게 적어요",
+ onsite:"직접 가서 확인",shop:"가게에서 수정",needs:"확인 필요",
+ dOnsite:"제가 가게에 가서 가격표를 봤어요.",dShop:"여기 적힌 가격을 가게에서 직접 고쳤어요.",dNeeds:"확인한 지 30일이 넘었거나 아직 가격표를 구하지 못했어요. 가기 전에 가게에 물어보세요.",
+ rule:"마지막으로 확인한 지 30일이 넘으면 ‘확인 필요’로 바뀌어요.",
+ oT:"바탐에서 가게를 하시나요?",oB:"필요하시면 제가 영어, 일본어, 한국어, 중국어, 인도네시아어 가격표와 계산대에 놓을 QR 카드를 만들어 드릴게요. 비용은 받지 않아요.",oBtn:"가격표 부탁하기",ownT:"가게 가격표 만들기",
+ ownB:"실제 사이트에서는 이 버튼을 누르면 저와 WhatsApp으로 이야기할 수 있어요. 초안에서는 아무것도 전송되지 않아요.",
+ last:"마지막 확인",notYet:"아직 확인 전",noPrice:"아직 적어 둔 가격이 없어요",notes:"알아두면 좋아요",rep:"틀린 내용 알려주기",qr:"QR 가격표",
+ mNote:"자주 바뀌는 가격이라 단위와 확인한 날짜를 함께 적을게요.",empty:"아직 가격이 없어요. 확인하면 적어 둘게요.",
+ sample:"아직 초안이에요. 가게 이름과 가격은 제 메모에서 가져왔고, 확인 상태는 예시예요.",photo:" 분류 사진은 AI로 만들었고, 가게 사진은 Unsplash의 무료 예시 사진이에요. 모두 실제 가게 사진이 아니에요.",
+ mTitle:"가게에 보낼 메시지",mShop:"가게가 받는 내용 (인도네시아어)",mYou:"한국어로 보면",copied:"복사했어요",
+ mDraft:"초안이라 WhatsApp은 아직 열리지 않아요. 이 브라우저에서 누른 횟수:",rT:"어떤 내용이 다른가요?",rB:["가격이 바뀌었어요","문을 닫았어요","전화번호나 영업시간이 달라요"],rDone:"고마워요. 초안이라 실제로 전송되지는 않았어요.",
+ qrH:"실제 사이트에서는 가게마다 QR이 하나씩 있고, 찍으면 가게 페이지를 다섯 가지 언어로 볼 수 있어요. 지금은 견본이라 열리거나 인쇄되지 않아요.",foot:"Bahati · 나의 바탐 메모 · 초안"});
+
+/* Japanese, added 2026-12-20. Words not listed here fall back to English (place and shop names stay in Latin letters). */
+const JA={
+"from":"から","60 min":"60分","90 min":"90分","Price":"価格","Couple":"カップル","1 person":"1名","Couple package":"カップルパッケージ",
+"Hotel spa · Balinese, Swedish and couple packages":"ホテルスパ · バリ式、スウェーディッシュ、カップルパッケージ",
+"Treatments":"トリートメント","Packages · 90 min":"パッケージ · 90分",
+"Traditional Balinese Massage":"伝統的なバリニーズマッサージ","Lomi Lomi Massage":"ロミロミマッサージ","Aromatherapy Stress Relieve":"アロマセラピー・ストレス解消","Gentlemen Deep Tissue":"男性向けディープティシュー","Swedish Massage":"スウェーディッシュマッサージ","Tired Foot":"足の疲れケア","Head to Back":"頭から背中のマッサージ","Four Hands Massage":"フォーハンドマッサージ",
+"Asmaradhana Healing":"アスマラダナ・ヒーリング","Dream Date Wellness Journey":"ドリームデート・ウェルネスジャーニー",
+"Ask whether tax and service charge are included when you book.":"予約するときに、税金とサービス料が含まれているか確認してください。",
+"Laundry with pickup and delivery":"集配付きランドリー","Pickup and delivery · minimum charge":"集配 · 最低料金","Regular · 48 h":"通常 · 48時間","Express · 3–5 h":"特急 · 3〜5時間","Regular, 48 h":"通常（48時間）","Express, 3–5 h":"特急（3〜5時間）",
+"Pickup is for wash and iron only, minimum 3 kg.":"集荷は洗濯とアイロンがけのセットのみで、3kgからです。",
+"Pay by bank transfer before delivery.":"お届けの前に銀行振込で支払います。",
+"Complaints only within 48 hours of the shop's WhatsApp “laundry done” message, with an unedited video of opening the package.":"問題があるときにお店へ連絡できるのは、WhatsAppで「洗濯完了」のメッセージを受け取ってから48時間以内だけです。開封時の様子を撮った未編集の動画も必要です。",
+"Laundry not collected for over a month may be thrown away or donated.":"1か月を過ぎても引き取られない洗濯物は、処分または寄付されることがあります。",
+"Seafood restaurant":"シーフードレストラン","Spa & massage":"スパ・マッサージ","Laundry":"ランドリー","Seafood":"シーフード","Restaurant":"レストラン",
+"Show price for":"価格を表示する条件","Ask prices":"価格を問い合わせる","Ask prices on WhatsApp":"WhatsAppで価格を問い合わせる","No price for this option yet":"この条件の価格はまだ記録していません",
+"Treatment":"メニュー","Minutes":"時間（分）","People":"人数","Date":"日付","Time":"時刻","Your location":"現在地","Weight (kg)":"重さ（kg）","Service":"サービス",
+"Sample QR. Scanning it opens nothing yet.":"見本のQRコードです。読み取ってもまだ何も開きません。",
+"Fill in every box to complete the message.":"すべての項目に入力すると、メッセージが完成します。"};
+const addJa=o=>{if(!o||typeof o!=="object")return;if(typeof o.en==="string"&&typeof o.id==="string"&&o.ja==null)o.ja=JA[o.en]??o.en;for(const k in o)addJa(o[k])};
+[CATS,STORES,M60,M90].forEach(addJa);
+CATS[0].n.ja="スパ";
+T.ja=Object.assign({},T.en,{tag:"バタムの現地価格",h1:"私のバタムメモ",sub:"自分用に作った価格表を、みなさんと共有します。",need:"お店の種類",fresh:"価格はこうして記録しています",
+ onsite:"お店で直接確認",shop:"お店が更新",needs:"要確認",
+ dOnsite:"私がお店に行って、価格表を見ました。",dShop:"ここに載せている価格は、お店が直接更新しました。",dNeeds:"最後に確認してから30日を過ぎたか、まだ価格表を入手できていません。行く前にお店に確認してみてください。",
+ rule:"最後の確認から30日を過ぎた価格は「要確認」に変わります。",
+ oT:"バタムでお店をされていますか？",oB:"必要でしたら、私が英語・日本語・韓国語・中国語・インドネシア語の価格表と、レジに置けるQRカードを作ります。お金はいただきません。",oBtn:"価格表をお願いする",ownT:"お店の価格表づくり",
+ ownB:"サイトを公開したら、このボタンから私とWhatsAppでやり取りできます。今は下書きなので、何も送信されません。",
+ last:"最終確認",notYet:"未確認",noPrice:"まだ価格を記録していません",notes:"知っておくと便利",rep:"間違いを知らせる",qr:"QR価格表",
+ wa:"WhatsAppで問い合わせる",home:"ホーム",item:"項目",price:"価格",unitH:"単位",dateH:"確認日",
+ shops:n=>n+"件",tbc:"価格表は準備中",fixed:"定価メニュー",market:"時価のシーフード",
+ mNote:"価格がよく変わるので、単位と確認した日付も一緒にメモしておきます。",empty:"まだ価格をメモしていません。確認したら書き留めておきます。",areaTbc:"エリア確認中",
+ catTitle:c=>"バタムの"+c+"の価格",
+ sample:"これは下書きです。お店の名前と価格は私のメモから取ったもので、確認状況は例です。",photo:" カテゴリーの画像はAIで作ったもので、お店の写真はUnsplashの無料イメージ写真です。どれも実際のお店の写真ではありません。",
+ mTitle:"お店に送るメッセージ",mShop:"お店に届く内容（インドネシア語）",mYou:"日本語で見ると",copy:"メッセージをコピー",copied:"コピーしました",
+ mDraft:"下書きなので、WhatsAppはまだ開きません。このブラウザで押した回数：",open:"WhatsAppを開く",
+ rT:"何が違いましたか？",rB:["価格が変わっていた","閉店していた","電話番号や営業時間が違う"],rDone:"ありがとうございます。下書きなので、実際には送信されていません。",
+ qrH:"サイトを公開したら、お店ごとにQRコードが一つずつあり、読み取るとお店のページを5つの言語で見られます。これは見本なので、開いたり印刷したりできません。",close:"閉じる",
+ foot:"Bahati · 私のバタムメモ · 下書き"});
+WA.spa.ja="{name} 様、Bahati（バタムの価格メモ）を見てご連絡しました。{tanggal}の{jam}に{jumlah}名で、{treatment}を{durasi}分予約したいです。空き状況と料金を教えてください。コード：{code}。よろしくお願いします。";
+WA.laundry.ja="{name} 様、Bahatiを見てご連絡しました。洗濯物の集配についてお聞きしたいです。場所は{lokasi}で、洗濯物は{kg}kgです。希望のサービス：{jenis}。コード：{code}。よろしくお願いします。";
+WA.seafood.ja="{name} 様、Bahatiを見てご連絡しました。今日のシーフードの価格を教えていただけますか。また、{tanggal}の{jam}に{jumlah}名で席を予約したいです。コード：{code}。よろしくお願いします。";
+
+WA.laundry2={id:"Halo {name}, saya menemukan Anda lewat Bahati. Saya mau tanya layanan laundry. Lokasi saya di {lokasi}. Berat cucian saya {kg} kg. Boleh minta daftar harganya? Kode: {code}. Terima kasih.",
+ en:"Hello {name}, I found you through Bahati. I'd like to ask about your laundry service. My location: {lokasi}. I have {kg} kg of laundry. Could you send me your price list? Code: {code}. Thank you.",
+ zh:"您好 {name}，我是在 Bahati 上看到你们的。想咨询洗衣服务。我在 {lokasi}，有 {kg} 公斤衣物。可以发一下价目表吗？编号：{code}。谢谢。",
+ ko:"안녕하세요, {name}. Bahati를 보고 연락드립니다. 세탁 서비스를 문의합니다. 제가 있는 곳은 {lokasi}이고, 세탁물은 {kg}kg입니다. 가격표를 보내 주실 수 있을까요? 코드: {code}. 감사합니다.",
+ ja:"{name} 様、Bahatiを見てご連絡しました。洗濯サービスについてお聞きしたいです。場所は{lokasi}で、洗濯物は{kg}kgです。料金表を送っていただけますか。コード：{code}。よろしくお願いします。"};
+
+const FROM={en:"from",zh:"起",id:"mulai",ko:"부터",ja:"から"};
+const AFTER={ko:1,zh:1,ja:1};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Full amounts. Indonesian pages write them the Indonesian way. */
+const rp=(v,l=S.lang)=>v==null?"–":l==="id"?"Rp"+v.toLocaleString("de-DE"):"Rp "+v.toLocaleString("en-US");
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const days=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round((today()-new Date(y,m-1,d))/864e5)};
+const status=s=>(!s.checked||days(s.checked)>30)?"needs":s.status;
+const areaName=id=>AREAS.find(a=>a.id===id)?.n;
+const catOf=id=>CATS.find(c=>c.id===id);
+/* The data joins facts with " · "; the page gives each fact its own line or column. */
+const parts=s=>s.split(" · ");
+const commas=s=>s.replaceAll(" · ",", ");
+const list=(s,l)=>s.replaceAll(" · ",l==="zh"?"，":l==="ja"?"、":", ");
+/* Only the money figure is large and green; the words around it stay small. */
+const figure=s=>esc(s).replace(/Rp [\d.,k]+(?:–[\d.,k]+)?(?:\/kg)?/g,"<b>$&</b>");
+
+let S={lang:"en",view:"home",cat:"spa",store:null,sub:{laundry:"all",seafood:"all",cafe:"all"}};
+let taps={};try{taps=JSON.parse(localStorage.getItem("bahatiTaps")||"{}")}catch(e){}
+
+/* Icons come from the one sprite at the top of the page. "s" marks the solid ones. */
+const ic=(n,c="")=>`<svg class="i ${c}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
+const SI={onsite:"shield-check",shop:"store",needs:"clock-alert"};
+const st=(k,l)=>`<span class="st ${k}">${ic(SI[k])}<span>${esc(T[l][k])}</span></span>`;
+const starIc=ic("star","s star"),waIcon=ic("whatsapp","s");
+/* Strings that belong to this layout only. */
+const UI={draft:Q("Draft with sample data, not a live site yet","草稿，使用示例数据，尚未正式上线","Draf dengan data contoh, situs belum aktif","예시 데이터로 만든 초안이에요. 아직 공개 전이에요","サンプルデータの下書きです。まだ公開していません"),
+ lang:Q("Language","语言","Bahasa","언어","言語"),
+ gr:Q("Google rating","Google 评分","Rating Google","구글 평점","Googleの評価"),
+ checked:Q("Checked","核实于","Dicek","확인","確認")};
+const IMG={spa:"spa",laundry:"laundry",seafood:"seafood",cafe:"p-coffee"};
+const img=n=>IMG[n]?`<figure><img src="img/${IMG[n]}.webp" alt=""></figure>`:"";
+
+/* Example photos from Unsplash (free licence). They show the kind of place, never the shop itself, and every one says so. */
+const PH={spa2:["AV0KNliGvQc","Cherosi","cherosi"],spa3:["oEuI9peQY6w","Andreas Conrad","frontrowsociety_net"],spa4:["0oIi9-EtuW0","Andreas Conrad","frontrowsociety_net"],cafe2:["6lpikFFzyd4","Aleksandra Dementeva","alexphotogram"],bar2:["yLUvnCFI500","Louis Hansel","louishansel"],bar3:["2GNBoMgKYEo","Aleksandr Popov","5tep5"],bakery:["pVY9k8pzTzM","Peace Creative","peacecreativestudio"],laundry1:["f4jsI88K7ds","Oli Woodman","braintax"],laundry2:["lgrM1t4rxWQ","Jeremy Sallee","jeremysallee"],laundry3:["R5NdfEnbcYo","Yun Cho","yunw"],
+ spa:["gPBe1RKuGm4","Andreas Conrad","frontrowsociety_net"],seafood:["RVszLk1-AJ8","You Le","le_y0u"],indo1:["yvzzemH8-J0","Haryo Setyadi","uyk"],indo2:["B_1GyWCsc1s","Aldrin Rachman Pradana","aldrinrachmanpradana"],
+ kopi:["Kwdp-0pok-I","Nafinia Putra","nputra"],duck:["tm4Y0NAUA48","Wenhao Wang","retter"],hotpot1:["AIWSvNU38H8","Peijia Li","peiijiaa"],hotpot2:["R_eO1SjCm2Q","You Le","le_y0u"],
+ dimsum1:["ICKXIX3RHQo","K8","_k8_"],dimsum2:["0RNqWu4AEVE","Van Thanh","vanthanh2608"],chinese:["lqeN1qxdIbE","jason hu","hujason"],plated:["wkms_RlOuDU","Orkun Orcan","orkunorcan"],
+ steak:["pe9dvM1rQkM","Tim Toomey","covertnine"],pizza:["0fmiFfzRhQY","SJ","uxsj_ph"],bar:["Lwx-q6OdGAc","Edgar Chaparro","echaparro"],coffee:["qE1jxYXiwOA","Petr Sevcovic","sevcovic23"]};
+const SHOPPH={"aaram-aston":"spa","orange-laundry":"laundry1","hose-laundry":"laundry2","laundry-maja":"laundry3","laundry-qta":"laundry1","shiny-express":"laundry2","sparkling-express":"laundry3","prime-wash":"laundry1","doc-nagoya":"laundry2","360-laundry-penuin":"laundry3","washee-washee":"laundry1",
+ "renuin-restaurant":"seafood","wey-wey-seafood":"seafood","sei-enam-seafood":"seafood","nagoya-thamrin-kopitiam":"kopi","aroma-signature":"indo2","bhinneka-resto":"indo1","pagi-sore-batam":"indo2",
+ "si-fang-yuan-thamrin":"duck","duck-kitchen":"duck","huan-xi-huo-guo":"hotpot2","eden-restaurant":"plated","dimsum-mama-tjoe":"dimsum1","yi-jia-qin-family":"chinese","si-fang-yuan-dimsum":"dimsum1","haidilao-hot-pot":"hotpot1",
+ "arch-alley":"steak","wang-wang-dimsum":"dimsum2","shu-guo-yin-xiang":"hotpot1","maystar-treasure":"dimsum2","port-house":"bar","garden-bay":"steak","piccola-stella":"pizza","tanyu-palace":"chinese","common-space":"coffee",
+ "namaste-massage":"spa2","ola-massage-thamrin":"spa3","reborn-nagoya-hill":"spa4","sakura-massage":"spa","massage-central":"spa2","berseri-spa":"spa3","spa-central-nagoya-hill":"spa4","eska-nagoya-hill":"spa","eska-harbour-bay":"spa2","sorai-massage":"spa3","namii-massage":"spa4","garden-family-spa":"spa","reborn-signature":"spa2","de-wave-penuin":"spa3","harmony-massage":"spa4","my-indothai-penuin":"spa","nafia-massage":"spa2","my-indothai-garden":"spa3","kin-bali-massage":"spa4","coffee-town-nagoya-hill":"coffee","pico-coffeeshop":"cafe2","spice-cafe":"coffee","magna-coffee":"cafe2","first-chapter":"coffee","oodla-coffee":"cafe2","lim-kok-tong":"kopi","biscotti-cakery":"bakery","melt-me":"bakery","morning-bakery-hb":"kopi","shelter-coffee-hb":"cafe2","kopi-harbour-bay":"kopi","de-patros":"bar2","fore-coffee-bengkong":"coffee","nooki-kopitiam":"kopi","tree-house-cafe":"cafe2","next-level-koffie":"bar3","poba-bar":"bar","cock-and-bull":"bar2","the-last-pub":"bar3","altitude-rooftop":"bar"};
+const PDEF={spa:"spa",laundry:"laundry1",seafood:"indo1",cafe:"coffee"};
+const phOf=s=>SHOPPH[s.id]||PDEF[s.cat];
+const EXPH={en:"Example photo",zh:"示例图片",id:"Foto contoh",ko:"예시 사진",ja:"イメージ写真"};
+const EXCAP={en:"Example photo, not taken at this shop.",zh:"示例图片，并非在本店拍摄。",id:"Foto contoh, bukan foto tempat ini.",ko:"예시 사진이에요. 이 가게에서 찍은 사진이 아니에요.",ja:"イメージ写真です。このお店で撮影したものではありません。"};
+const BY={en:"Photo: ",zh:"摄影：",id:"Foto: ",ko:"사진: ",ja:"写真: "};
+const UTM="?utm_source=bahati_draft&utm_medium=referral";
+const thumb=(s,l)=>{const k=phOf(s);return `<figure class="th">${k?`<img src="img/p-${k}.webp" alt="" width="108" height="108" loading="lazy" decoding="async"><span>${esc(EXPH[l])}</span>`:""}</figure>`};
+const shot=(s,l)=>{const k=phOf(s),p=k&&PH[k];if(!p)return"";return `<figure class="shot"><img src="img/p-${k}.webp" alt="" decoding="async"><figcaption>${esc(EXCAP[l])} <a href="https://unsplash.com/@${p[2]}${UTM}" rel="noopener" target="_blank">${esc(BY[l]+p[1])}</a> / <a href="https://unsplash.com/photos/${p[0]}${UTM}" rel="noopener" target="_blank">Unsplash</a></figcaption></figure>`};
+
+const SLUG={seafood:"restaurant"};
+function hashFor(){return S.view==="store"?`${S.lang}-store-${S.store}`:`${S.lang}-${SLUG[S.cat]||S.cat}`}
+function readHash(){
+ const m=decodeURIComponent(location.hash.slice(1)).match(/^(en|ja|ko|zh|id)(?:-(.+))?$/);
+ S.view="home";if(!m){S.cat="spa";return}
+ S.lang=m[1];const r=m[2]||"home",s=r.startsWith("store-")&&STORES.find(x=>x.id===r.slice(6));
+ if(s){S.view="store";S.store=s.id;S.cat=s.cat;return}
+ const r2=r==="restaurant"?"seafood":r;S.cat=CATS.some(c=>c.id===r2&&c.live)?r2:"spa";
+}
+function go(v,stay){Object.assign(S,v);const h="#"+hashFor();if(location.hash!==h)history.pushState(null,"",h);render();if(!stay)window.scrollTo(0,0)}
+/* Where the visitor was in each list, so the shop page's back button returns to the same shop. */
+const listY={};
+/* After a new tab or filter, show the list from its start if the page was already scrolled into it. */
+const toList=()=>{const y=document.querySelector(".shops").getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(document.querySelector(".tabbar")).top);if(scrollY>y)window.scrollTo(0,y)};
+/* Bring the chosen tab or filter into view when its row scrolls sideways. */
+const centre=e=>{if(e)e.parentNode.scrollLeft=e.offsetLeft-(e.parentNode.clientWidth-e.offsetWidth)/2};
+
+const MAPL="Google Maps";
+const mapUrl=s=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.name+" Batam");
+/* Two separate ratings: Google's (from the research notes) and Jay's own. Jay's stays empty until he gives one. */
+const MYR={en:"My rating",zh:"我的评分",id:"Nilai saya",ko:"내 별점",ja:"私の評価"};
+/* A rating shows only when there is one. Google's rating and Jay's own stay separate. */
+const mine=(s,l)=>s.myRating!=null?`<span>${esc(MYR[l])} ${starIc}<b>${esc(s.myRating)}</b></span>`:"";
+const rate=(s,l)=>(s.rating?`<span>Google ${starIc}<b>${esc(s.rating)}</b> (${esc(s.reviews)})</span>`:"")+mine(s,l);
+/* Lowest price on the shop's own list, shown as "from". Nothing is shown when the list is empty. */
+const low=s=>{const v=(s.secs||[]).flatMap(x=>x.rows.flatMap(r=>r[1])).filter(n=>n!=null);return v.length?Math.min(...v):null};
+const fromP=(v,l)=>AFTER[l]?`${rp(v)}${FROM[l]}`:`${FROM[l]} ${rp(v)}`;
+const DAYS={d:Q("Daily","每天","Setiap hari","매일","毎日"),mf:Q("Mon–Fri","周一至周五","Sen–Jum","월–금","月〜金"),ss:Q("Sat–Sun","周六、周日","Sab–Min","토–일","土・日"),ms:Q("Mon–Sat","周一至周六","Sen–Sab","월–토","月〜土"),mt:Q("Mon–Thu","周一至周四","Sen–Kam","월–목","月〜木"),fs:Q("Fri–Sat","周五、周六","Jum–Sab","금–토","金・土"),f:Q("Fri","周五","Jum","금","金"),sa:Q("Sat","周六","Sab","토","土"),su:Q("Sun","周日","Min","일","日"),st:Q("Sun–Thu","周日至周四","Min–Kam","일–목","日〜木"),fu:Q("Fri–Sun","周五至周日","Jum–Min","금–일","金〜日")};
+const DSET={d:[0,1,2,3,4,5,6],mf:[1,2,3,4,5],ss:[6,0],ms:[1,2,3,4,5,6],mt:[1,2,3,4],fs:[5,6],f:[5],sa:[6],su:[0],st:[0,1,2,3,4],fu:[5,6,0]};
+const LB={today:Q("Today","今天","Hari ini","오늘","今日"),addr:Q("Address","地址","Alamat","주소","住所"),hours:Q("Hours","营业时间","Jam buka","영업시간","営業時間"),phone:Q("Phone","电话","Telepon","전화","電話"),call:Q("Call","致电","Telepon","전화","電話"),
+ approx:Q("These prices come from public listings. I haven't checked them myself yet.","这些价格来自公开资料，我还没亲自核实。","Harga ini dari sumber publik. Saya belum mengeceknya sendiri.","이 가격은 공개된 자료에서 가져왔어요. 아직 제가 직접 확인하지 않았어요.","これらの価格は公開情報からのもので、まだ自分では確認していません。"),
+ nolist:Q("I haven't added a price list yet.","我还没收录价目表。","Saya belum mencantumkan daftar harga.","아직 가격표를 올리지 못했어요.","価格表はまだ掲載していません。"),
+ chat:Q("WhatsApp chat only","仅限 WhatsApp 聊天","hanya chat WhatsApp","WhatsApp 채팅만 가능","WhatsAppのチャットのみ"),
+ fr:Q("From {v} per person","每人 {v} 起","Mulai {v} per orang","1인 {v}부터","1人あたり{v}から"),
+ pp:Q("Per person, about {v}","人均约 {v}","Per orang sekitar {v}","1인 약 {v}","1人あたり約 {v}"),menu:Q("Signature dishes {v}","招牌菜 {v}","Menu andalan {v}","대표 메뉴 {v}","看板メニュー {v}")};
+const hoursAll=(s,l)=>s.hours?s.hours.map(([d,h])=>`${DAYS[d][l]} ${h}`).join("\n"):"";
+const hoursToday=(s,l)=>{if(!s.hours)return"";const w=new Date().getDay(),x=s.hours.find(([d])=>DSET[d].includes(w));return x?`${LB.today[l]} ${x[1]}`:""};
+const priceText=(s,l)=>{const p=s.price;if(p)return p.t?p.t[l]:LB[p.k][l].replace("{v}",p.v);const lo=low(s);return lo!=null?fromP(lo,l):""};
+const telOf=s=>s.phone&&!s.noCall?"tel:"+s.phone.replace(/[^+\d]/g,""):"";
+/* Buttons. "mini" gives the round icon button used in the list. */
+const act=(tag,attr,icon,name,label,cls,mini)=>`<${tag} class="${mini?"ib":"btn"} ${cls}" ${attr} aria-label="${esc(label+", "+name)}">${icon}${mini?"":`<span>${esc(label)}</span>`}</${tag}>`;
+const waBtn=(s,l,mini)=>s.wa?act("button",`type="button" data-wa="${esc(s.id)}"`,waIcon,s.name,T[l].wa,"wa",mini):"";
+const callBtn=(s,l,mini,cls="line")=>telOf(s)?act("a",`href="${esc(telOf(s))}"`,ic("phone"),s.name,LB.call[l],cls,mini):"";
+/* mapLink is the exact Google Maps link. Without one the button searches Google Maps by the shop's name. */
+const mapBtn=(s,mini,cls="line")=>act("a",`href="${esc(s.mapLink||mapUrl(s))}" target="_blank" rel="noopener"`,ic("map-pin"),s.name,MAPL,cls,mini);
+const qrBtn=l=>`<button class="btn line" type="button" data-qr>${ic("qr")}<span>${esc(T[l].qr)}</span></button>`;
+const repBtn=l=>`<button class="txt" type="button" data-report>${ic("flag")}${esc(T[l].rep)}</button>`;
+
+/* One shop in the list. Only facts that exist are printed. */
+function card(s,l){const pr=priceText(s,l),hr=hoursToday(s,l),tag=SHORT[s.id]?.[l]||(s.tag?s.tag[l]:"");
+ const ty=[esc(commas(s.type[l])),s.area?`<span class="nw">${esc(areaName(s.area)||s.area)}</span>`:""].filter(Boolean).join(" · ");
+ const ft=(s.rating?`<span><span class="sr">${esc(UI.gr[l])}</span>${starIc}<b>${esc(s.rating)}</b> (${esc(s.reviews)})</span>`:"")+mine(s,l)+(hr?`<span>${esc(hr)}</span>`:"");
+ return `<article class="card">${thumb(s,l)}<div class="bd"><div class="nm"><h2><a href="#${l}-store-${esc(s.id)}" data-store="${esc(s.id)}">${esc(s.name)}</a></h2>${ic("chevron-right")}</div>
+ ${ty?`<div class="mt">${ty}</div>`:""}${pr?`<div class="pr">${figure(pr)}</div>`:""}${tag?`<div class="tg">${esc(list(tag,l))}</div>`:""}${ft?`<div class="ft">${ft}</div>`:""}</div>
+ <div class="cb"><div class="tb">${st(status(s),l)}${s.checked?`<time datetime="${esc(s.checked)}"><span class="sr">${esc(UI.checked[l])} </span>${esc(s.checked)}</time>`:""}</div>${waBtn(s,l,1)}${callBtn(s,l,1,"")}${mapBtn(s,1,"")}</div></article>`}
+const owner=l=>`<section class="owner"><div class="wrap"><div><h2>${esc(T[l].oT)}</h2><p>${esc(T[l].oB)}</p></div><button class="btn" type="button" data-own>${esc(T[l].oBtn)}</button></div></section>`;
+
+const SUBS={laundry:[["all",L("All","全部","Semua")],["pickup",L("Pickup & delivery","上门取送","Antar jemput")]],seafood:[["all",L("All","全部","Semua")],["seafood",L("Seafood","海鲜","Seafood")],["local",L("Local","本地菜","Lokal")],["korean",L("Korean","韩餐","Korea")],["other",L("Other","其他","Lainnya")]],
+ cafe:[["all",L("All","全部","Semua")],["cafe",L("Café","咖啡馆","Kafe")],["bakery",L("Bakery & dessert","烘焙·甜点","Bakery & dessert")],["pub",L("Pub & bar","酒吧","Pub & bar")],["rooftop",L("Rooftop","屋顶露台","Rooftop")]]};
+{const K={All:["전체","すべて"],Seafood:["해산물","シーフード"],Local:["현지 음식","ローカル料理"],Korean:["한식","韓国料理"],Other:["기타","その他"],"Café":["카페","カフェ"],"Bakery & dessert":["베이커리·디저트","ベーカリー・スイーツ"],"Pub & bar":["펍·바","パブ・バー"],Rooftop:["루프탑","ルーフトップ"],"Pickup & delivery":["픽업·배달","集配あり"]};for(const k in SUBS)for(const [,o] of SUBS[k]){o.ko=K[o.en][0];o.ja=K[o.en][1]}}
+const NONE={en:"No shops here yet. I'll add them after I check them.",zh:"暂时还没收录店铺，核实后我会补上。",id:"Belum ada tempat yang saya cantumkan. Saya tambahkan setelah saya cek.",ko:"아직 여기엔 가게가 없어요. 확인하면 올릴게요.",ja:"まだ掲載しているお店はありません。確認したら追加します。"};
+const TABS=["spa","seafood","cafe","laundry"];
+function vHome(l){const t=T[l],c=S.cat,inCat=id=>STORES.filter(s=>s.cat===id);
+ const sub=SUBS[c],cur=sub?S.sub[c]:"all",shown=cur==="all"?inCat(c):STORES.filter(s=>(s.cat===c&&(s.sub===cur||(cur==="pickup"&&s.pickup)))||(c==="cafe"&&s.also===cur));
+ return `<div class="hero"><div class="wrap"><h1>${esc(t.h1)}</h1><p>${esc(t.sub)}</p></div></div>
+ <div class="shops"><div class="tabbar"><div class="wrap"><div class="tabs" role="tablist" aria-label="${esc(t.need)}">${TABS.map(catOf).map(x=>`<button type="button" role="tab" id="tab-${x.id}" data-tab="${x.id}" aria-selected="${x.id===c}" aria-controls="panel" aria-label="${esc(x.n[l]+", "+t.shops(inCat(x.id).length))}" tabindex="${x.id===c?0:-1}">${ic(x.id)}<b>${esc(x.n[l])}</b><span class="n">${inCat(x.id).length}</span></button>`).join("")}</div></div></div>
+ <div class="wrap"><div id="panel" role="tabpanel" aria-labelledby="tab-${c}">${sub?`<div class="chips" role="group" aria-label="${esc(t.need)}">${sub.map(([k,n])=>`<button type="button" data-sub="${k}" aria-pressed="${cur===k}">${esc(n[l])}</button>`).join("")}</div>`:""}
+ <div class="lead"><b>${esc(t.shops(shown.length))}</b>${shown.some(s=>s.rating)?`<span>${starIc}${esc(UI.gr[l])}</span>`:""}</div>
+ <div class="cards">${shown.length?shown.map(s=>card(s,l)).join(""):`<p class="empty">${esc(NONE[l])}</p>`}</div></div><p class="note last">${esc(t.sample+t.photo)}</p></div></div>
+ <section class="fresh"><div class="wrap"><h2>${esc(t.fresh)}</h2><div class="how">${[["onsite",t.dOnsite],["shop",t.dShop],["needs",t.dNeeds]].map(([k,d])=>`<div>${st(k,l)}<p>${esc(d)}</p></div>`).join("")}</div><p class="rule">${esc(t.rule)}</p></div></section>${owner(l)}`}
+
+const colHead=c=>{const [a,...b]=parts(c);return `<th class="p" scope="col">${esc(a)}${b.length?`<small>${esc(b.join(", "))}</small>`:""}</th>`};
+function table(x,l){const [h,...sub]=parts(x.t[l]);
+ return `<div class="list"><h2>${esc(h)}</h2>${sub.length?`<p class="meta">${esc(sub.join(", "))}</p>`:""}<table class="pt"><thead><tr><th scope="col">${esc(T[l].item)}</th>${x.cols.map(c=>colHead(c[l])).join("")}</tr></thead><tbody>
+ ${x.rows.map(r=>`<tr><td>${esc(commas(r[0][l]))}${r[2]?`<small>${esc(r[2][l])}</small>`:""}</td>${r[1].map(p=>`<td class="p">${rp(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function seaTables(l){const t=T[l];
+ return `<div class="list"><h2>${esc(t.fixed)}</h2><table class="pt"><thead><tr><th scope="col">${esc(t.item)}</th><th class="p" scope="col">${esc(t.price)}</th></tr></thead><tbody><tr class="none"><td colspan="2">${esc(t.empty)}</td></tr></tbody></table></div>
+ <div class="list"><h2>${esc(t.market)}</h2><p class="meta">${esc(t.mNote)}</p><table class="pt"><thead><tr><th scope="col">${esc(t.item)}</th><th scope="col">${esc(t.unitH)}</th><th scope="col">${esc(t.dateH)}</th><th class="p" scope="col">${esc(t.price)}</th></tr></thead><tbody><tr class="none"><td colspan="4">${esc(t.empty)}</td></tr></tbody></table></div>`}
+
+const WHY={onsite:"dOnsite",shop:"dShop",needs:"dNeeds"};
+const state=(s,l)=>{const k=status(s);return `<div class="state">${st(k,l)}${s.checked?`<span class="meta">${esc(T[l].last)} ${esc(s.checked)}</span>`:""}<p>${esc(T[l][WHY[k]])}</p></div>`};
+function vStore(l){const t=T[l],s=STORES.find(x=>x.id===S.store),c=catOf(s.cat),pr=priceText(s,l),ra=rate(s,l),tel=telOf(s);
+ const ty=[commas(s.type[l]),s.area?areaName(s.area)||s.area:""].filter(Boolean).join(" · ");
+ const info=[["clock",LB.hours,hoursAll(s,l).split("\n").map(x=>x?`<span>${esc(x)}</span>`:"").join("")],["map-pin",LB.addr,esc(s.addr||"")],
+  ["phone",LB.phone,s.phone?(tel?`<a href="${esc(tel)}">${esc(s.phone)}</a>`:esc(s.phone.replace("WhatsApp chat only",LB.chat[l]))):""]].filter(x=>x[2]);
+ return `<div class="band"><div class="wrap"><div class="crumb"><button class="txt" type="button" data-back="${c.id}">${ic("chevron-left")}${esc(c.n[l])}</button><button class="txt" type="button" data-home>${esc(t.home)}</button></div>
+ <h1>${esc(s.name)}</h1><div class="facts">${ty?`<div class="ty">${esc(ty)}</div>`:""}${s.tag?`<div>${esc(list(s.tag[l],l))}</div>`:""}${ra?`<div class="ra">${ra}</div>`:""}</div></div></div>
+ <div class="detail"><div class="wrap"><div class="body">${shot(s,l)}${state(s,l)}
+ ${info.length?`<table class="info"><tbody>${info.map(([i,k,v])=>`<tr><th scope="row"><span>${ic(i)}${esc(k[l])}</span></th><td>${v}</td></tr>`).join("")}</tbody></table>`:""}
+ ${s.secs?s.secs.map(x=>table(x,l)).join(""):`${pr?`<div class="list"><h2>${esc(t.price)}</h2><p class="pr">${figure(pr)}</p><p class="meta">${esc(LB.approx[l])}</p></div>`:""}${s.seafood?seaTables(l):`<div class="list"><p class="meta">${esc(LB.nolist[l])}</p></div>`}`}
+ ${s.notes?`<div class="list"><h2>${esc(t.notes)}</h2><ul class="notes">${s.notes.map(n=>`<li>${esc(n[l])}</li>`).join("")}</ul></div>`:""}
+ <div class="acts">${s.wa?callBtn(s,l):""}${mapBtn(s)}${qrBtn(l)}${repBtn(l)}</div></div>
+ <aside>${state(s,l)}${waBtn(s,l)}${callBtn(s,l,0,s.wa?"line":"go")}${mapBtn(s)}${qrBtn(l)}${s.wa?`<div class="count">${esc(t.mDraft)} <b data-count>${taps[s.id]||0}</b></div>`:""}${repBtn(l)}</aside></div>
+ <div class="wrap"><p class="note last">${esc(t.sample)}</p></div></div>`}
+
+function render(){const l=S.lang,t=T[l],v=S.view;document.documentElement.lang=l==="zh"?"zh-CN":l;document.body.dataset.view=v;document.body.dataset.cat=S.cat;
+ $("logo").href="#"+l+"-home";$("draft").textContent=UI.draft[l];
+ {const tb=$("tr-open");tb.setAttribute("aria-label",TRL.title[l]);tb.title=TRL.title[l]}
+ $("langs").setAttribute("aria-label",UI.lang[l]);
+ $("langs").innerHTML=LANGS.map(([k,n])=>`<button type="button" data-lang="${k}" lang="${k==="zh"?"zh-CN":k}" aria-pressed="${k===l}"><span>${n}</span></button>`).join("");
+ $("app").innerHTML=v==="store"?vStore(l):vHome(l);
+ $("foot").textContent=commas(t.foot);
+ const s=v==="store"&&STORES.find(x=>x.id===S.store),c=catOf(S.cat);
+ $("bar").classList.toggle("on",!!s);$("bar").innerHTML=s?waBtn(s,l)||callBtn(s,l,0,"go")||mapBtn(s,0,"go"):"";
+ document.title=s?`${s.name}, ${t.catTitle(c.n[l])}`:`${t.h1}, ${t.catTitle(c.n[l])}`;
+ if(!s){centre(document.querySelector("[role=tab][aria-selected=true]"));centre(document.querySelector("[data-sub][aria-pressed=true]"))}
+}
+
+document.addEventListener("error",e=>{const f=e.target.tagName==="IMG"&&e.target.closest("figure");if(f)f.classList.add("gone")},true);
+/* Quick translator in the header. It uses Chrome's built-in on-device AI (Translator API) when the browser offers it: free, no account, nothing sent.
+   Where it isn't offered (phones, Safari, Firefox, or a page shown inside a frame) the Google Translate link takes the same text. */
+const TRL={title:Q("Quick translator","快速翻译","Penerjemah cepat","간단 번역기","かんたん翻訳"),
+ ph:Q("Type a message to translate","输入要翻译的内容","Ketik pesan yang mau diterjemahkan","번역할 내용을 입력하세요","翻訳したい文を入力してください"),
+ from:Q("From","原文","Dari","원문","翻訳元"),to:Q("To","译成","Ke","번역","翻訳先"),
+ go:Q("Translate","翻译","Terjemahkan","번역","翻訳"),cp:Q("Copy","复制","Salin","복사","コピー"),cpd:Q("Copied","已复制","Tersalin","복사됨","コピーしました"),
+ g:Q("Open in Google Translate","在 Google 翻译中打开","Buka di Google Terjemahan","Google 번역에서 열기","Google翻訳で開く"),
+ ph2:Q("Free. On this browser your text goes to the free MyMemory translation service.","免费。在此浏览器中，文字会发送到免费的 MyMemory 翻译服务。","Gratis. Di browser ini teks Anda dikirim ke layanan terjemahan gratis MyMemory.","무료예요. 이 브라우저에서는 입력한 글이 무료 번역 서비스 MyMemory로 보내져요.","無料です。このブラウザでは、入力した文が無料翻訳サービスMyMemoryに送られます。"),
+ nonet:Q("Couldn't reach the free translation service from this page. Google Translate opens with your text.","此页面无法连接免费翻译服务，可用 Google 翻译打开。","Layanan terjemahan gratis tidak bisa dihubungi dari halaman ini. Buka Google Terjemahan.","이 화면에서는 무료 번역 서비스에 연결할 수 없어요. Google 번역에서 열어 주세요.","このページから無料翻訳サービスに接続できません。Google翻訳で開いてください。"),
+ sw:Q("Swap languages","交换语言","Tukar bahasa","언어 바꾸기","言語を入れ替え"),
+ busy:Q("Translating…","翻译中…","Menerjemahkan…","번역 중…","翻訳中…"),
+ dl:Q("Getting the translation model ready. The first time takes a little longer.","正在准备翻译模型，第一次会稍慢。","Model terjemahan sedang disiapkan. Pertama kali agak lama.","번역 모델을 준비하고 있어요. 처음 한 번은 조금 걸려요.","翻訳モデルを準備しています。初回は少し時間がかかります。"),
+ na:Q("This browser can't translate on the page. Google Translate opens with your text.","此浏览器无法在页面内翻译，可用 Google 翻译打开。","Browser ini tidak bisa menerjemahkan di halaman. Buka Google Terjemahan.","이 브라우저에서는 페이지 안 번역이 안 돼요. Google 번역에서 열어 주세요.","このブラウザではページ内で翻訳できません。Google翻訳で開いてください。"),
+ note:Q("Free. On Chrome for computers it translates on your device and sends nothing.","免费。电脑版 Chrome 会在本机翻译，不发送任何内容。","Gratis. Di Chrome komputer, terjemahan dilakukan di perangkat Anda tanpa mengirim apa pun.","무료예요. 컴퓨터용 Chrome에서는 기기 안에서 번역해서 아무것도 보내지 않아요.","無料です。パソコン版Chromeでは端末内で翻訳し、何も送信しません。")};
+const TLANG=[["en","English"],["zh","中文"],["id","Indonesia"],["ko","한국어"],["ja","日本語"]];
+const TR={s:null,t:"id",text:"",out:"",noAI:false};
+const hasAI=()=>"Translator" in self&&!TR.noAI;
+const gUrl=()=>`https://translate.google.com/?sl=${TR.s==="zh"?"zh-CN":TR.s}&tl=${TR.t==="zh"?"zh-CN":TR.t}&op=translate&text=${encodeURIComponent(TR.text)}`;
+const trBox=l=>{if(!TR.s)TR.s=l==="id"?"en":l;const o=v=>TLANG.map(([k,n])=>`<option value="${k}"${k===v?" selected":""}>${esc(n)}</option>`).join("");
+ return `<section class="tr">
+ <div class="tr-l"><label>${esc(TRL.from[l])}<select id="tr-s">${o(TR.s)}</select></label><button class="sw" id="tr-sw" type="button" aria-label="${esc(TRL.sw[l])}" title="${esc(TRL.sw[l])}">${ic("swap")}</button><label>${esc(TRL.to[l])}<select id="tr-t">${o(TR.t)}</select></label></div>
+ <textarea id="tr-in" rows="3" aria-label="${esc(TRL.ph[l])}" placeholder="${esc(TRL.ph[l])}">${esc(TR.text)}</textarea>
+ <div class="tr-out" id="tr-out" aria-live="polite">${esc(TR.out)}</div>
+ <div class="tr-b"><button class="btn go" id="tr-go" type="button">${esc(TRL.go[l])}</button><button class="btn line" id="tr-cp" type="button">${ic("copy")}<span>${esc(TRL.cp[l])}</span></button></div>
+ <p class="tr-n" id="tr-n">${esc((hasAI()?TRL.note:TRL.ph2)[l])} <a id="tr-g" href="${esc(gUrl())}" target="_blank" rel="noopener">${esc(TRL.g[l])}</a></p></section>`};
+/* Swap a copy button's icon and label for a moment after copying. */
+const flash=(b,done,back)=>{if(!b)return;const set=(i,x)=>{b.innerHTML=`${ic(i)}<span>${esc(x)}</span>`};set("check",done);setTimeout(()=>set("copy",back()),1600)};
+const openTr=()=>{openDlg(TRL.title[S.lang],trBox(S.lang));dlg.dataset.tr="1";setTimeout(()=>{const t=$("tr-in");if(t)t.focus()},50)};
+const trRedraw=()=>{if(dlg.open&&dlg.dataset.tr)openTr()};
+const trSync=()=>{for(const id of ["tr-g","tr-go"]){const g=$(id);if(g&&g.tagName==="A")g.href=gUrl()}};
+document.addEventListener("input",e=>{if(e.target.id==="tr-in"){TR.text=e.target.value;trSync()}});
+document.addEventListener("change",e=>{if(e.target.id==="tr-s"){TR.s=e.target.value;trSync()}else if(e.target.id==="tr-t"){TR.t=e.target.value;trSync()}});
+document.addEventListener("click",async e=>{const id=e.target.closest("button")?.id,l=S.lang,n=$("tr-n"),out=$("tr-out");
+ if(id==="tr-open"){openTr();return}
+ if(id==="tr-sw"){[TR.s,TR.t]=[TR.t,TR.s];if(TR.out){TR.text=TR.out;TR.out=""}trRedraw();return}
+ if(id==="tr-cp"){const v=TR.out||TR.text;if(!v)return;try{await navigator.clipboard.writeText(v);flash($("tr-cp"),TRL.cpd[l],()=>TRL.cp[S.lang])}catch(err){if(TR.out){const r=document.createRange();r.selectNodeContents(out);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}else $("tr-in").select()}return}
+ if(id!=="tr-go")return;const v=TR.text.trim();if(!v)return;if(TR.s===TR.t){TR.out=TR.text;out.textContent=TR.out;return}
+ const web=async()=>{const o=$("tr-out");o.textContent=TRL.busy[l];
+  try{const parts=v.match(/[^.!?。！？\n]+[.!?。！？]*\s*/g)||[v],chunks=[];let c="";
+   for(const p of parts){if(new Blob([c+p]).size>450&&c){chunks.push(c);c=p}else c+=p}if(c)chunks.push(c);
+   const code=x=>x==="zh"?"zh-CN":x,res=[];
+   for(const q of chunks){const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q.trim())}&langpair=${code(TR.s)}|${code(TR.t)}`);if(!r.ok)throw 0;const j=await r.json();const t=j&&j.responseData&&j.responseData.translatedText;if(!t||j.responseStatus>=400)throw 0;res.push(t)}
+   TR.out=res.join(" ");o.textContent=TR.out}
+  catch(err){TR.out="";o.innerHTML=`${esc(TRL.nonet[l])} <a href="${esc(gUrl())}" target="_blank" rel="noopener">${esc(TRL.g[l])}</a>`}};
+ const fail=()=>{TR.noAI=true;trRedraw();return web()};
+ if(!hasAI())return web();
+ /* Some browsers offer the API but never answer, so both steps have a time limit and then use the web service. */
+ const limit=(x,ms)=>Promise.race([x,new Promise((_,no)=>setTimeout(()=>no(0),ms))]);
+ out.textContent=TRL.busy[l];
+ try{const opt={sourceLanguage:TR.s,targetLanguage:TR.t},a=await limit(Translator.availability(opt),2500);
+  if(a==="unavailable"){fail();return}
+  if(a!=="available"){Translator.create(opt).catch(()=>{});const t=n&&n.firstChild;if(t&&t.nodeType===3)t.textContent=TRL.ph2[l]+" ";return web()}
+  TR.out=await limit(Translator.create(opt).then(tr=>tr.translate(v)),10000);out.textContent=TR.out}
+ catch(err){fail()}});
+
+const dlg=$("dlg");
+function openDlg(title,html){delete dlg.dataset.tr;$("dlgIn").oninput=null;$("dlgIn").innerHTML=`<div class="dh"><h2 id="dt">${esc(title)}</h2><button class="x" type="button" data-close aria-label="${esc(T[S.lang].close)}">${ic("x")}</button></div>${html}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+/* The visitor fills these in; the message to the shop is complete only when every box is filled. */
+const F={treatment:{en:"Treatment",zh:"护理项目",id:"Perawatan"},durasi:{en:"Minutes",zh:"分钟",id:"Menit"},jumlah:{en:"People",zh:"人数",id:"Jumlah orang"},tanggal:{en:"Date",zh:"日期",id:"Tanggal"},jam:{en:"Time",zh:"时间",id:"Jam"},lokasi:{en:"Your location",zh:"你的位置",id:"Lokasi Anda"},kg:{en:"Weight (kg)",zh:"重量（公斤）",id:"Berat (kg)"},jenis:{en:"Service",zh:"服务",id:"Layanan"}};
+const NOQR={en:"Sample QR. Scanning it opens nothing yet.",zh:"示例二维码，目前扫描无法打开任何页面。",id:"QR contoh. Belum membuka apa pun saat dipindai."};
+const ASK={en:"Fill in every box to complete the message.",zh:"请填写所有栏位，消息才完整。",id:"Isi semua kolom agar pesan lengkap."};
+const KEYS={spa:["treatment","durasi","jumlah","tanggal","jam"],laundry:["lokasi","kg","jenis"],laundry2:["lokasi","kg"],seafood:["jumlah","tanggal","jam"]};
+/* Laundries without a price list on this page get a message without the service choice. */
+const tplKey=s=>s.cat==="laundry"&&!s.secs?"laundry2":s.cat;
+const TYPE={jumlah:'type="number" inputmode="numeric" min="1"',kg:'type="number" inputmode="decimal" min="1" step="0.5"',tanggal:'type="date"',jam:'type="time"',lokasi:'type="text" autocomplete="street-address"'};
+const pad=n=>String(n).padStart(2,"0");
+function waSheet(id){const l=S.lang,t=T[l],s=STORES.find(x=>x.id===(id||S.store));
+ taps[s.id]=(taps[s.id]||0)+1;try{localStorage.setItem("bahatiTaps",JSON.stringify(taps))}catch(e){}
+ document.querySelectorAll("[data-count]").forEach(e=>e.textContent=taps[s.id]);
+ const keys=KEYS[tplKey(s)],items=(s.secs||[]).flatMap(x=>x.rows.map(r=>({n:r[0],mins:x.cols.length>1?x.cols.filter((c,i)=>r[1][i]!=null).map(c=>parseInt(c.en)):[parseInt(parts(x.t.en)[1])]})));
+ const kinds=s.cat==="laundry"&&s.secs?s.secs[0].cols:[];
+ const opts=a=>'<option value=""></option>'+a.map(([v,n])=>`<option value="${esc(v)}">${esc(n)}</option>`).join("");
+ const field=k=>`<label class="${k==="treatment"||k==="lokasi"?"full":""}">${esc(F[k][l])}${k==="treatment"?`<select id="f-${k}">${opts(items.map((x,i)=>[i,commas(x.n[l])]))}</select>`:k==="durasi"?`<select id="f-${k}">${opts([])}</select>`:k==="jenis"?`<select id="f-${k}">${opts(kinds.map((c,i)=>[i,commas(c[l])]))}</select>`:`<input id="f-${k}" ${TYPE[k]}>`}</label>`;
+ openDlg(t.mTitle,`<div class="fields">${keys.map(field).join("")}</div><div class="lbl">${esc(t.mShop)}</div><div class="msg" id="m-id" lang="id"></div>${l!=="id"?`<div class="lbl">${esc(t.mYou)}</div><div class="msg" id="m-me"></div>`:""}
+ <p class="count" id="ask" role="status"></p><div class="stack"><button class="btn go" type="button" id="cp">${ic("copy")}<span>${esc(t.copy)}</span></button><button class="btn wa" type="button" disabled>${waIcon}<span>${esc(t.open)}</span></button></div><p class="note last">${esc(t.mDraft)} <b data-count>${taps[s.id]}</b></p>`);
+ const d=today(),el=k=>$("f-"+k);if(el("tanggal"))el("tanggal").min=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ const val=(k,g)=>{const e=el(k),v=e.value.trim();if(!v||!e.checkValidity())return"";return k==="treatment"?commas(items[v].n[g]):k==="jenis"?commas(kinds[v][g]):v};
+ /* Missing answers show as the box's own label, marked, never as a code name. */
+ const text=(g,html)=>{const c=x=>html?esc(x):x;return WA[tplKey(s)][g].split(/(\{\w+\})/).map(p=>{const k=p.slice(1,-1);if(!/^\{\w+\}$/.test(p))return c(p);if(k==="name")return c(s.name);if(k==="code")return c(s.code);return c(val(k,g))||(html?`<mark>${["durasi","jumlah","kg"].includes(k)?"…":esc(F[k][g])}</mark>`:"")}).join("")};
+ const draw=()=>{$("m-id").innerHTML=text("id",1);if($("m-me"))$("m-me").innerHTML=text(l,1);const ok=keys.every(k=>val(k,"id"));$("cp").disabled=!ok;$("ask").textContent=ok?"":ASK[l]};
+ $("dlgIn").oninput=e=>{if(e.target.id==="f-treatment"){const m=e.target.value===""?[]:items[e.target.value].mins;el("durasi").innerHTML=opts(m.map(x=>[x,x]));if(m.length===1)el("durasi").value=m[0]}draw()};
+ draw();
+ $("cp").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text("id"));flash(b,t.copied,()=>t.copy)}catch(x){const r=document.createRange();r.selectNodeContents($("m-id"));const q=getSelection();q.removeAllRanges();q.addRange(r)}};
+}
+function qrSvg(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;const r=()=>(x=(x*1103515245+12345)>>>0)/4294967296;
+ const n=25;let p="";const fin=(a,b)=>`<path fill-rule="evenodd" d="M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5zM${a+2} ${b+2}h3v3h-3z"/>`;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const f=(i<8&&j<8)||(i<8&&j>n-9)||(i>n-9&&j<8);if(!f&&r()>.52)p+=`<path d="M${j} ${i}h1v1h-1z"/>`}
+ return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR" fill="var(--qr)">${p}${fin(0,0)}${fin(n-7,0)}${fin(0,n-7)}</svg>`}
+function qrSheet(){const l=S.lang,t=T[l],s=STORES.find(x=>x.id===S.store);
+ const tri=o=>esc(commas(o.en))+[["ja",o.ja],["ko",o.ko],["zh-CN",o.zh],["id",o.id]].filter(([,x])=>x!==o.en).map(([k,x])=>`<small lang="${k}">${esc(commas(x))}</small>`).join("");
+ const body=!s.secs?`<table class="pt"><tbody><tr><td>${esc(T.en.empty)}<small lang="ja">${esc(T.ja.empty)}</small><small lang="ko">${esc(T.ko.empty)}</small><small lang="zh-CN">${esc(T.zh.empty)}</small><small lang="id">${esc(T.id.empty)}</small></td></tr></tbody></table>`:
+  s.secs.map(x=>`<table class="pt"><thead><tr><th scope="col">${esc(commas(x.t.en))}</th>${x.cols.map(c=>colHead(c.en)).join("")}</tr></thead><tbody>${x.rows.map(r=>`<tr><td>${tri(r[0])}</td>${r[1].map(p=>`<td class="p">${rp(p,"en")}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
+ openDlg(t.qr,`<p class="warn">${esc(NOQR[l])}</p><div class="sheet"><div class="tp"><div><b class="nm">${esc(s.name)}</b><p>Scan for prices</p><p lang="ja">QRコードで価格が見られます</p><p lang="ko">QR을 찍으면 가격이 나와요</p><p lang="zh-CN">扫码看价格</p><p lang="id">Pindai untuk harga</p></div><div class="qr">${qrSvg(s.id)}<b>Sample</b></div></div>${body}
+ <div class="fo"><span>${s.checked?`Last checked, 最終確認, 마지막 확인, 最后核实, Terakhir dicek: ${esc(s.checked)}`:"Not checked yet, 未確認, 아직 확인 전, 尚未核实, Belum dicek"}</span><span>Bahati, My Batam Notes</span></div></div>
+ <p class="note last">${esc(t.qrH)}</p>`)}
+function report(){const t=T[S.lang];openDlg(t.rT,`<div class="stack">${t.rB.map(b=>`<button class="btn line" type="button" data-rep>${esc(b)}</button>`).join("")}</div><p class="count" id="rd" role="status"></p>`)}
+
+document.addEventListener("click",e=>{
+ if(e.target===dlg){dlg.close();return}
+ const a=e.target.closest("[data-lang],[data-store],[data-back],[data-tab],[data-sub],[data-home],[data-wa],[data-qr],[data-report],[data-close],[data-rep],[data-own],#logo");
+ if(!a||((e.ctrlKey||e.metaKey||e.shiftKey)&&a.href))return;const d=a.dataset;
+ if(a.href)e.preventDefault();
+ if(d.lang){go({lang:d.lang},1);$("langs").querySelector(`[data-lang=${d.lang}]`).focus({preventScroll:true})}
+ else if(d.store){listY[S.cat]=scrollY;go({view:"store",store:d.store})}
+ else if(d.back){go({view:"home",cat:d.back});window.scrollTo(0,listY[d.back]||0)}
+ else if("home" in d||a.id==="logo")go({view:"home",cat:"spa"});
+ else if(d.tab){go({cat:d.tab},1);toList();$("tab-"+d.tab).focus({preventScroll:true})}
+ else if(d.sub){S.sub[S.cat]=d.sub;render();toList();document.querySelector(`[data-sub="${d.sub}"]`).focus({preventScroll:true})}
+ else if("wa" in d)waSheet(d.wa);else if("qr" in d)qrSheet();else if("report" in d)report();
+ else if("close" in d)dlg.close();else if("rep" in d)$("rd").textContent=T[S.lang].rDone;
+ else if("own" in d)openDlg(T[S.lang].ownT,`<p>${esc(T[S.lang].ownB)}</p>`);
+});
+document.addEventListener("keydown",e=>{
+ const b=e.target.closest("[role=tab]"),a=[...document.querySelectorAll("[role=tab]")],n=a.length,i=a.indexOf(b);
+ const j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+ if(b&&j!=null){e.preventDefault();a[j].click()}
+});
+for(const x of ["hashchange","popstate"])addEventListener(x,()=>{if(dlg.open)dlg.close();readHash();render()});
+addEventListener("claude:export",e=>e.detail.setRows("#app",STORES.map(s=>({Shop:s.name,Category:s.cat,Area:s.area?areaName(s.area):"",Status:status(s),Checked:s.checked||"",Summary:s.sum?s.sum.en:"Price list not collected yet"}))));
+[FROM,F,NOQR,ASK].forEach(o=>{addKo(o);addJa(o)});
+/* Shop list from the public Google Sheet. SHEET_CSV is the sheet's published CSV address; empty means the list in this file is used as is.
+   The list in this file stays as the fallback, so the page still works when the sheet can't be read. Menus (secs), notes and photos stay in this file. */
+const SHEET_CSV="";
+const SK={cat:{"스파":"spa","레스토랑":"seafood","카페·바":"cafe","세탁":"laundry"},sub:{"해산물":"seafood","현지 음식":"local","한식":"korean","기타":"other","카페":"cafe","베이커리·디저트":"bakery","펍·바":"pub","루프탑":"rooftop"},
+ area:{"nagoya":"nagoya","harbour bay":"harbour-bay","bengkong":"bengkong","batam centre":"batam-center","batam center":"batam-center"},st:{"현장 확인":"onsite","가게에서 수정":"shop","확인 필요":"needs"},pk:{"1인 약":"pp","1인 부터":"fr","대표 메뉴":"menu"},
+ day:{"매일":"d","월–금":"mf","토–일":"ss","월–토":"ms","월–목":"mt","금–토":"fs","금":"f","토":"sa","일":"su","일–목":"st","금–일":"fu"}};
+const csvRows=t=>{const R=[];let r=[],c="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);R.push(r);r=[];c=""}else c+=ch}
+ if(c||r.length){r.push(c);R.push(r)}return R};
+const BASE=new Map(STORES.map(s=>[s.id,s])),ORIGTAG=new Map(STORES.map(s=>[s.id,JSON.stringify(s.tag||null)]));
+const setK=(s,k,v)=>{if(v==null||v==="")delete s[k];else s[k]=v};
+function applySheet(text){try{
+ const R=csvRows(text).filter(r=>r.some(x=>x.trim()));if(R.length<2)return false;
+ const H=R[0].map(x=>x.trim()),g=(r,n)=>{const i=H.indexOf(n);return i<0?"":(r[i]||"").trim()};
+ if(H.indexOf("가게ID")<0||H.indexOf("가게 이름")<0)return false;
+ const LG=[["en","EN"],["zh","中文"],["id","ID"],["ko","한국어"],["ja","日本語"]];
+ const q5=(r,p)=>{const o={};for(const [k,h] of LG)o[k]=g(r,p+" "+h);const any=o.en||Object.values(o).find(Boolean);if(!any)return null;for(const [k] of LG)if(!o[k])o[k]=any;return o};
+ const dash=x=>x.replace(/(\S)\s*-\s*(\S)/g,"$1–$2");
+ const out=[],seen=new Set();
+ for(const r of R.slice(1)){const id=g(r,"가게ID"),name=g(r,"가게 이름");if(!id||!name||seen.has(id))continue;seen.add(id);if(/^(n|no|아니|x)/i.test(g(r,"노출")))continue;
+  const tab=g(r,"탭"),cat=SK.cat[tab]||tab;if(!CATS.some(c=>c.id===cat&&c.live))continue;
+  const s=BASE.get(id)||{id};s.cat=cat;s.name=name;
+  const sub=g(r,"세부"),al=g(r,"추가 세부"),ar=g(r,"지역");
+  setK(s,"sub",sub&&(SK.sub[sub]||sub));setK(s,"also",al&&(SK.sub[al]||al));setK(s,"area",ar&&(SK.area[ar.toLowerCase()]||ar));
+  s.type=q5(r,"종류")||{en:"",zh:"",id:"",ko:"",ja:""};
+  const tg=q5(r,"특징");if(JSON.stringify(tg)!==ORIGTAG.get(id))delete SHORT[id];setK(s,"tag",tg);
+  const pk=SK.pk[g(r,"가격 종류")],pv=g(r,"가격"),pt=q5(r,"가격 문구");
+  setK(s,"price",pk&&pv?{k:pk,v:pv}:pt?{t:pt}:null);
+  setK(s,"phone",g(r,"전화"));setK(s,"wa",g(r,"WhatsApp").replace(/\D/g,""));setK(s,"addr",g(r,"주소"));
+  const hs=g(r,"영업시간").split(/[;\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\S+)\s+(.+)$/);const k=m&&SK.day[dash(m[1])];return k?[k,dash(m[2])]:null}).filter(Boolean);
+  setK(s,"hours",hs.length?hs:null);
+  setK(s,"rating",g(r,"구글 평점"));setK(s,"reviews",g(r,"리뷰 수"));setK(s,"mapLink",/^https:\/\//.test(g(r,"지도 링크"))?g(r,"지도 링크"):"");
+  s.status=SK.st[g(r,"확인 상태")]||"needs";const ck=g(r,"확인 날짜");s.checked=/^\d{4}-\d{2}-\d{2}$/.test(ck)?ck:null;
+  const mr=parseFloat(g(r,"내 별점"));s.myRating=isNaN(mr)?null:mr;
+  if(/^(y|yes|예|o)/i.test(g(r,"집배")))s.pickup=1;else delete s.pickup;
+  out.push(s)}
+ if(!out.length)return false;STORES.length=0;STORES.push(...out);return true}catch(e){return false}}
+function loadSheet(){if(!SHEET_CSV)return;let c=null;try{c=localStorage.getItem("bahati-sheet")}catch(e){}
+ if(c&&applySheet(c)){readHash();render()}
+ fetch(SHEET_CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{if(applySheet(t)){try{localStorage.setItem("bahati-sheet",t)}catch(e){}if(!dlg.open){readHash();render()}}}).catch(()=>{})}
+readHash();render();loadSheet();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
