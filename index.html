@@ -262,6 +262,18 @@ mark{background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--acc
 .sheet .fo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:14px;font-size:12px;line-height:18px;color:var(--grey)}
 @media(min-width:768px){dialog{--dp:28px;max-width:540px;max-height:88dvh;margin:auto;border-radius:20px}#dlgIn{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+/* Long menu (arch-alley only): sticky section chips and wider price column. */
+.mn{--pcol:106px;margin-top:36px}
+.mn .list{margin-top:32px}
+.mn h3{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+.mn>.list:first-child{margin-top:0}
+.mnav{position:sticky;top:var(--hh);z-index:20;padding-block:8px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mnav [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+.mn td>b{display:block;font-weight:600}
+.mn td .mk{margin-top:2px;color:var(--accent-d);font-weight:600}
+.mn .pt td.ask{white-space:normal;color:var(--grey);font-size:14px}
+@media(min-width:768px){.mn{--pcol:132px;margin-top:48px}.mn h3{font-size:22px}}
+@media(min-width:1200px){.mnav{margin-inline:0;padding-inline:0}}
 </style>
 </head>
 <body>
@@ -314,6 +326,7 @@ mark{background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--acc
 </details></div></footer>
 <div class="bar" id="bar"></div>
 <dialog id="dlg" aria-labelledby="dt"><div id="dlgIn"></div></dialog>
+<script src="arch-alley-menu.js"></script>
 <script>
 {
 const LANGS=[["en","EN"],["zh","中文"],["id","ID"],["ko","한국어"],["ja","日本語"]];
@@ -496,7 +509,7 @@ const STORES=[
 {id:"haidilao-hot-pot",cat:"seafood",sub:"other",name:"Haidilao Hot Pot",area:"nagoya",rating:"4.9",reviews:"1,888",status:"needs",checked:null,phone:"+62 778 5515233",mapLink:"https://maps.google.com/?cid=11624750396670999842",addr:"Grand Batam Mall Lantai 2, Jl. Pembangunan, Batu Selicin, Kec. Lubuk Baja",hours:[["d","10:00–05:00"]],
  type:SICH,tag:Q("First Batam branch, Grand Batam Mall 2F · 20% off 22:00–05:00","巴淡岛首家，Grand Batam Mall 2楼 · 22:00–05:00 八折","Cabang pertama di Batam, Grand Batam Mall lt. 2 · diskon 20% pukul 22.00–05.00","바탐 1호점 · 그랜드 바탐 몰 2층 · 22:00–05:00 20% 할인","バタム1号店 · グランドバタムモール2階 · 22時〜5時は20%オフ")},
 {id:"arch-alley",cat:"seafood",sub:"other",name:"ARCH ALLEY",area:"batam-center",rating:"4.8",reviews:"1,805",status:"needs",checked:null,phone:"+62 811-6666-130",mapLink:"https://maps.google.com/?cid=10357696289925556431",addr:"Komplek Rezeki Graha Blk C1, Sungai Panas, Kec. Batam Kota",hours:[["mt","12:00–24:00"],["fs","12:00–01:00"],["su","12:00–24:00"]],price:{k:"pp",v:"Rp 250k–500k"},
- type:Q("Woodfire grill & pasta","柴火烧烤与意面","Panggang kayu bakar & pasta","우드파이어 그릴·파스타","薪焼きグリル＆パスタ"),tag:Q("High-ceiling hall, live music · cards only","挑高大厅，有现场音乐 · 仅限刷卡支付","Langit-langit tinggi, musik live · bayar hanya dengan kartu","높은 천장 홀·라이브 음악 · 카드 결제만","天井の高いホールと生演奏 · カードのみ")},
+ type:Q("Woodfire grill & pasta","柴火烧烤与意面","Panggang kayu bakar & pasta","우드파이어 그릴·파스타","薪焼きグリル＆パスタ"),tag:Q("High-ceiling hall, live music · cards only","挑高大厅，有现场音乐 · 仅限刷卡支付","Langit-langit tinggi, musik live · bayar hanya dengan kartu","높은 천장 홀·라이브 음악 · 카드 결제만","天井の高いホールと生演奏 · カードのみ"),menu:window.ARCH_ALLEY_MENU,notes:window.ARCH_ALLEY_MENU?.notes,sum:window.ARCH_ALLEY_MENU?.sum},
 {id:"wang-wang-dimsum",cat:"seafood",sub:"other",name:"Wang Wang Dimsum",area:"harbour-bay",rating:"4.8",reviews:"529",status:"needs",checked:null,phone:"+62 812-7788-8285",mapLink:"https://maps.google.com/?cid=11748539912121854434",addr:"Harbour Bay Downtown, Jl. Duyung, Sungai Jodoh, Kec. Batu Ampar",hours:[["mf","10:00–22:00"],["ss","08:00–22:00"]],
  type:Q("Cantonese dim sum","粤式点心","Dim sum Kanton","광둥식 딤섬","広東式点心"),tag:Q("Lively hall in Harbour Bay Downtown · queues on weekend evenings","位于 Harbour Bay Downtown，店内热闹 · 周末晚上要排队","Ramai di Harbour Bay Downtown · antre pada malam akhir pekan","하버베이 다운타운 · 활기찬 홀 · 주말 저녁 웨이팅","ハーバーベイのにぎやかな店 · 週末の夜は待ちあり")},
 {id:"shu-guo-yin-xiang",cat:"seafood",sub:"other",name:"Shu Guo Yin Xiang",area:"harbour-bay",rating:"4.8",reviews:"681",status:"needs",checked:null,phone:"+62 812-7751-2229",mapLink:"https://maps.google.com/?cid=11216730544386391936",addr:"Kawasan Jl. Harbour Bay No.R-09, Sungai Jodoh, Kec. Batu Ampar",hours:[["d","11:00–22:00"]],price:{k:"pp",v:"Rp 250k–500k"},
@@ -875,6 +888,26 @@ function seaTables(l){const t=T[l];
  return `<div class="list"><h2>${esc(t.fixed)}</h2><table class="pt"><thead><tr><th scope="col">${esc(t.item)}</th><th class="p" scope="col">${esc(t.price)}</th></tr></thead><tbody><tr class="none"><td colspan="2">${esc(t.empty)}</td></tr></tbody></table></div>
  <div class="list"><h2>${esc(t.market)}</h2><p class="meta">${esc(t.mNote)}</p><table class="pt"><thead><tr><th scope="col">${esc(t.item)}</th><th scope="col">${esc(t.unitH)}</th><th scope="col">${esc(t.dateH)}</th><th class="p" scope="col">${esc(t.price)}</th></tr></thead><tbody><tr class="none"><td colspan="4">${esc(t.empty)}</td></tr></tbody></table></div>`}
 
+/* Long menu from arch-alley-menu.js. Only a shop with "menu" uses this; every other shop page is drawn as before. */
+const menuRow=(r,m,l)=>{const B=m.labels,mk=[...(r.f||"")].map(k=>B[k][l]).concat(r.abv!=null?B.abv[l].replace("{v}",r.abv):[]),line=(k,o)=>o?`<small>${esc(B[k][l])}: ${esc(o[l])}</small>`:"";
+ return `<tr><td><b>${esc(r.n[l])}</b>${r.n[l]!==r.n.en?`<small lang="en">${esc(r.n.en)}</small>`:""}${r.d?`<small>${esc(r.d[l])}</small>`:""}${mk.length?`<small class="mk">${esc(mk.join(" · "))}</small>`:""}${line("taste",r.taste)}${line("pair",r.pair)}</td>${r.p==null?`<td class="p ask">${esc(B.ask[l])}</td>`:`<td class="p">${rp(r.p,l)}</td>`}</tr>`};
+function menuHtml(s,l,pr){const m=s.menu,t=T[l];
+ return `${pr?`<div class="list"><h2>${esc(t.price)}</h2><p class="pr">${figure(pr)}</p><p class="meta">${esc(LB.approx[l])}</p></div>`:""}<div class="acts">${s.wa?callBtn(s,l):""}${mapBtn(s)}${qrBtn(l)}${repBtn(l)}</div>
+ <div class="mn"><div class="list"><h2>${esc(m.labels.menu[l])}</h2><p class="meta">${esc(m.labels.tax[l])}</p></div><nav class="chips mnav" aria-label="${esc(m.labels.nav[l])}">${m.secs.map(x=>`<button type="button" data-mgo="${x.id}">${esc(x.t[l])}</button>`).join("")}</nav>
+ ${m.secs.map(x=>`<div class="list" data-msec="${x.id}"><h3>${esc(x.t[l])}</h3>${x.sub?`<p class="meta">${esc(x.sub[l])}</p>`:""}<table class="pt"><thead><tr><th scope="col">${esc(t.item)}</th>${colHead(t.price)}</tr></thead><tbody>${x.rows.map(r=>menuRow(r,m,l)).join("")}</tbody></table></div>`).join("")}</div>`}
+/* The QR sheet lists the sections and their lowest price, not all the items. */
+const menuQr=(m,tri)=>`<table class="pt" style="--pcol:104px"><thead><tr><th scope="col">Menu</th><th class="p" scope="col">From</th></tr></thead><tbody>${m.secs.map(x=>`<tr><td>${tri(x.t)}</td><td class="p">${rp(Math.min(...x.rows.map(r=>r.p).filter(p=>p!=null)),"en")}</td></tr>`).join("")}</tbody></table>`;
+/* Mark the section on screen in the chip row. */
+const menuSync=()=>{const n=document.querySelector(".mnav");if(!n)return;const y=n.getBoundingClientRect().bottom+40;let c="";
+ document.querySelectorAll("[data-msec]").forEach(e=>{if(e.getBoundingClientRect().top<=y)c=e.dataset.msec});
+ for(const b of n.children){const on=b.dataset.mgo===c;if(on===b.hasAttribute("aria-current"))continue;if(on){b.setAttribute("aria-current","true");centre(b)}else b.removeAttribute("aria-current")}};
+/* Changing the language in the middle of the menu keeps the same dish on screen. */
+const menuKeep=()=>{const n=document.querySelector(".mnav"),all=()=>[...document.querySelectorAll(".mn tbody tr")];if(!n)return()=>{};
+ const y=n.getBoundingClientRect().bottom,i=n.getBoundingClientRect().top<=parseFloat(getComputedStyle(n).top)+1?all().findIndex(r=>r.getBoundingClientRect().top>=y):-1,was=i<0?0:all()[i].getBoundingClientRect().top;
+ return()=>{const r=i<0?null:all()[i];if(r)window.scrollBy(0,r.getBoundingClientRect().top-was)}};
+addEventListener("scroll",menuSync,{passive:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mgo]");if(b)document.querySelector(`[data-msec="${b.dataset.mgo}"]`).scrollIntoView()});
+
 const WHY={onsite:"dOnsite",shop:"dShop",needs:"dNeeds"};
 const state=(s,l)=>{const k=status(s);return `<div class="state">${st(k,l)}${s.checked?`<span class="meta">${esc(T[l].last)} ${esc(s.checked)}</span>`:""}<p>${esc(T[l][WHY[k]])}</p></div>`};
 function vStore(l){const t=T[l],s=STORES.find(x=>x.id===S.store),c=catOf(s.cat),pr=priceText(s,l),ra=rate(s,l),tel=telOf(s);
@@ -885,18 +918,19 @@ function vStore(l){const t=T[l],s=STORES.find(x=>x.id===S.store),c=catOf(s.cat),
  <h1>${esc(s.name)}</h1><div class="facts">${ty?`<div class="ty">${esc(ty)}</div>`:""}${s.tag?`<div>${esc(list(s.tag[l],l))}</div>`:""}${ra?`<div class="ra">${ra}</div>`:""}</div></div></div>
  <div class="detail"><div class="wrap"><div class="body">${shot(s,l)}${state(s,l)}
  ${info.length?`<table class="info"><tbody>${info.map(([i,k,v])=>`<tr><th scope="row"><span>${ic(i)}${esc(k[l])}</span></th><td>${v}</td></tr>`).join("")}</tbody></table>`:""}
- ${s.secs?s.secs.map(x=>table(x,l)).join(""):`${pr?`<div class="list"><h2>${esc(t.price)}</h2><p class="pr">${figure(pr)}</p><p class="meta">${esc(LB.approx[l])}</p></div>`:""}${s.seafood?seaTables(l):`<div class="list"><p class="meta">${esc(LB.nolist[l])}</p></div>`}`}
+ ${s.menu?menuHtml(s,l,pr):s.secs?s.secs.map(x=>table(x,l)).join(""):`${pr?`<div class="list"><h2>${esc(t.price)}</h2><p class="pr">${figure(pr)}</p><p class="meta">${esc(LB.approx[l])}</p></div>`:""}${s.seafood?seaTables(l):`<div class="list"><p class="meta">${esc(LB.nolist[l])}</p></div>`}`}
  ${s.notes?`<div class="list"><h2>${esc(t.notes)}</h2><ul class="notes">${s.notes.map(n=>`<li>${esc(n[l])}</li>`).join("")}</ul></div>`:""}
- <div class="acts">${s.wa?callBtn(s,l):""}${mapBtn(s)}${qrBtn(l)}${repBtn(l)}</div></div>
+ ${s.menu?"":`<div class="acts">${s.wa?callBtn(s,l):""}${mapBtn(s)}${qrBtn(l)}${repBtn(l)}</div>`}</div>
  <aside>${state(s,l)}${waBtn(s,l)}${callBtn(s,l,0,s.wa?"line":"go")}${mapBtn(s)}${qrBtn(l)}${s.wa?`<div class="count">${esc(t.mDraft)} <b data-count>${taps[s.id]||0}</b></div>`:""}${repBtn(l)}</aside></div>
  <div class="wrap"><p class="note last">${esc(t.sample)}</p></div></div>`}
 
-function render(){const l=S.lang,t=T[l],v=S.view;document.documentElement.lang=l==="zh"?"zh-CN":l;document.body.dataset.view=v;document.body.dataset.cat=S.cat;
+function render(){const keep=menuKeep(),l=S.lang,t=T[l],v=S.view;document.documentElement.lang=l==="zh"?"zh-CN":l;document.body.dataset.view=v;document.body.dataset.cat=S.cat;
  $("logo").href="#"+l+"-home";$("draft").textContent=UI.draft[l];
  {const tb=$("tr-open");tb.setAttribute("aria-label",TRL.title[l]);tb.title=TRL.title[l]}
  $("langs").setAttribute("aria-label",UI.lang[l]);
  $("langs").innerHTML=LANGS.map(([k,n])=>`<button type="button" data-lang="${k}" lang="${k==="zh"?"zh-CN":k}" aria-pressed="${k===l}"><span>${n}</span></button>`).join("");
  $("app").innerHTML=v==="store"?vStore(l):vHome(l);
+ keep();menuSync();
  $("foot").textContent=commas(t.foot);
  const s=v==="store"&&STORES.find(x=>x.id===S.store),c=catOf(S.cat);
  $("bar").classList.toggle("on",!!s);$("bar").innerHTML=s?waBtn(s,l)||callBtn(s,l,0,"go")||mapBtn(s,0,"go"):"";
@@ -995,7 +1029,7 @@ function qrSvg(seed){let x=0;for(const ch of seed)x=(x*31+ch.charCodeAt(0))>>>0;
  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="QR" fill="var(--qr)">${p}${fin(0,0)}${fin(n-7,0)}${fin(0,n-7)}</svg>`}
 function qrSheet(){const l=S.lang,t=T[l],s=STORES.find(x=>x.id===S.store);
  const tri=o=>esc(commas(o.en))+[["ja",o.ja],["ko",o.ko],["zh-CN",o.zh],["id",o.id]].filter(([,x])=>x!==o.en).map(([k,x])=>`<small lang="${k}">${esc(commas(x))}</small>`).join("");
- const body=!s.secs?`<table class="pt"><tbody><tr><td>${esc(T.en.empty)}<small lang="ja">${esc(T.ja.empty)}</small><small lang="ko">${esc(T.ko.empty)}</small><small lang="zh-CN">${esc(T.zh.empty)}</small><small lang="id">${esc(T.id.empty)}</small></td></tr></tbody></table>`:
+ const body=s.menu?menuQr(s.menu,tri):!s.secs?`<table class="pt"><tbody><tr><td>${esc(T.en.empty)}<small lang="ja">${esc(T.ja.empty)}</small><small lang="ko">${esc(T.ko.empty)}</small><small lang="zh-CN">${esc(T.zh.empty)}</small><small lang="id">${esc(T.id.empty)}</small></td></tr></tbody></table>`:
   s.secs.map(x=>`<table class="pt"><thead><tr><th scope="col">${esc(commas(x.t.en))}</th>${x.cols.map(c=>colHead(c.en)).join("")}</tr></thead><tbody>${x.rows.map(r=>`<tr><td>${tri(r[0])}</td>${r[1].map(p=>`<td class="p">${rp(p,"en")}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
  openDlg(t.qr,`<p class="warn">${esc(NOQR[l])}</p><div class="sheet"><div class="tp"><div><b class="nm">${esc(s.name)}</b><p>Scan for prices</p><p lang="ja">QRコードで価格が見られます</p><p lang="ko">QR을 찍으면 가격이 나와요</p><p lang="zh-CN">扫码看价格</p><p lang="id">Pindai untuk harga</p></div><div class="qr">${qrSvg(s.id)}<b>Sample</b></div></div>${body}
  <div class="fo"><span>${s.checked?`Last checked, 最終確認, 마지막 확인, 最后核实, Terakhir dicek: ${esc(s.checked)}`:"Not checked yet, 未確認, 아직 확인 전, 尚未核实, Belum dicek"}</span><span>Bahati, My Batam Notes</span></div></div>
